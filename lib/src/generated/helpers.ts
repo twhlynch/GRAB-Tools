@@ -157,6 +157,9 @@ export function levelNodeStatic(
 		gradientDirection: vector(),
 		specularBrightness: 0,
 		isAdditive: false,
+		pattern: proto.LevelNodePattern.PATTERN_NONE,
+		patternScale: 1,
+		patternRotation: 0,
 	};
 	if (overrides) merge(obj, overrides);
 	return obj;

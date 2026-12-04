@@ -99,6 +99,22 @@ export enum LevelNodeMaterial {
 	TRIGGER = 11,
 }
 
+export enum LevelNodePattern {
+	PATTERN_NONE = 0,
+	PATTERN_STRIPES = 1,
+	PATTERN_CHEVRONS = 2,
+	PATTERN_WAVES = 3,
+	PATTERN_SCALES = 4,
+	PATTERN_CHECKERBOARD = 5,
+	PATTERN_GRID = 6,
+	PATTERN_BRICK = 7,
+	PATTERN_STEPPING_STONES = 8,
+	PATTERN_POLKA_DOTS = 9,
+	PATTERN_DIAMONDS = 10,
+	PATTERN_BASKET_WEAVE = 11,
+	PATTERN_CAMOUFLAGE = 12,
+}
+
 export enum InterpolationType {
 	LINEAR = 0,
 	QUADRATIC_EASE_IN = 1,
@@ -165,6 +181,9 @@ export interface LevelNodeStatic {
 	gradientDirection?: Vector;
 	specularBrightness?: number;
 	isAdditive?: boolean;
+	pattern?: LevelNodePattern;
+	patternScale?: number; // 1
+	patternRotation?: number;
 }
 
 export interface LevelNodeCrumbling {
