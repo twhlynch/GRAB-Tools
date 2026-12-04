@@ -124,6 +124,22 @@ enum LevelNodeMaterial {
   // modded materials
 }
 
+enum LevelNodePattern {
+  PATTERN_NONE = 0;
+  PATTERN_STRIPES = 1;
+  PATTERN_CHEVRONS = 2;
+  PATTERN_WAVES = 3;
+  PATTERN_SCALES = 4;
+  PATTERN_CHECKERBOARD = 5;
+  PATTERN_GRID = 6;
+  PATTERN_BRICK = 7;
+  PATTERN_STEPPING_STONES = 8;
+  PATTERN_POLKA_DOTS = 9;
+  PATTERN_DIAMONDS = 10;
+  PATTERN_BASKET_WEAVE = 11;
+  PATTERN_CAMOUFLAGE = 12;
+}
+
 enum InterpolationType {
   LINEAR = 0;
   QUADRATIC_EASE_IN = 1;
@@ -197,6 +213,10 @@ message LevelNodeStatic {
   bool isGrabbable = 10;
   bool isGrapplable = 11;
   bool isPassable = 12;
+
+  LevelNodePattern pattern = 17;
+  float patternScale = 18;
+  float patternRotation = 19;
 }
 
 message LevelNodeCrumbling {
