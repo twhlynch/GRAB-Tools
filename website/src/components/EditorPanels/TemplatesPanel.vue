@@ -27,7 +27,9 @@ export default defineComponent({
 					{ name: 'Shopping Center 2 (Christmas)', path: 'lobbies/shop/grab-shopping-center-2-christmas.level' },
 					{ name: 'Shopping Center 3',             path: 'lobbies/shop/grab-shopping-center-3.level' },
 					{ name: 'Shopping Center 4',             path: 'lobbies/shop/grab-shopping-center-4.level' },
+					{ name: 'Shopping Center 5 (Christmas)', path: 'lobbies/shop/grab-shopping-center-5-christmas.level' },
 					// post sublevels
+					{ name: 'Lobby christmas (2026)',                path: 'lobbies/lobby-december-2026.level' },
 					{ name: 'Lobby toybox (2026)',                   path: 'lobbies/lobby-november-2026.level' },
 					{ name: 'Lobby halloween (2026)',                path: 'lobbies/lobby-october-2026.level' },
 					{ name: 'Lobby ancient rome (2026)',             path: 'lobbies/lobby-september-2026.level' },
