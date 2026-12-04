@@ -17,6 +17,8 @@ uniform float isGradient;
 uniform float isAdditive;
 uniform vec3 diffuseColor2;
 uniform vec3 gradientDirection;
+uniform vec2 patternBasis;
+uniform float isPattern;
 
 uniform vec2 cameraFogDistance;
 uniform vec3 cameraFogColor0;
@@ -74,28 +76,40 @@ void main()
     vec4 texColor = vec4(0.0, 0.0, 0.0, 1.0);
 
     vec3 blendNormals = abs(vFrozenNormal);
+    vec2 uv;
     if (blendNormals.x > blendNormals.y && blendNormals.x > blendNormals.z)
     {
-        texColor.rgb = texture2D(colorTexture, vInitialWorldPosition.zy * tileFactor).rgb;
+        uv = vInitialWorldPosition.zy;
     }
     else if (blendNormals.y > blendNormals.z)
     {
-        texColor.rgb = texture2D(colorTexture, vInitialWorldPosition.xz * tileFactor).rgb;
+        uv = vInitialWorldPosition.xz;
     }
     else
     {
-        texColor.rgb = texture2D(colorTexture, vInitialWorldPosition.xy * tileFactor).rgb;
+        uv = vInitialWorldPosition.xy;
     }
+
+    uv = vec2(dot(uv, patternBasis), dot(uv, vec2(-patternBasis.y, patternBasis.x)));
+    texColor.rgb = texture2D(colorTexture, uv * tileFactor).rgb;
 
     vec3 baseColor = diffuseColor;
-    if (isGradient > 0.5)
+    if (isPattern > 0.5)
     {
-        float gradient = dot(vLocalPosition, gradientDirection);
-        float extent = 0.5 * dot(abs(gradientDirection), vec3(1.0));
-        baseColor = mix(diffuseColor, diffuseColor2, clamp((gradient + extent) / (2.0 * extent), 0.0, 1.0));
+        // Red blends the base and accent colors. Green is the surface detail.
+        color.rgb = mix(diffuseColor, diffuseColor2, texColor.r) * texColor.g;
     }
+    else
+    {
+        if (isGradient > 0.5)
+        {
+            float gradient = dot(vLocalPosition, gradientDirection);
+            float extent = 0.5 * dot(abs(gradientDirection), vec3(1.0));
+            baseColor = mix(diffuseColor, diffuseColor2, clamp((gradient + extent) / (2.0 * extent), 0.0, 1.0));
+        }
 
-    color.rgb = texColor.rgb * baseColor;
+        color.rgb = texColor.rgb * baseColor;
+    }
 
     if (isColoredLava > 0.5) {
         vec3 blendValues = vec3(texColor.b);
@@ -126,7 +140,14 @@ void main()
         vec3 lightDiffuse = vec3(0.0);
         vec3 lightSpecular = vec3(0.0);
         vec3 toCamera = normalize(-cameraToVertex);
+        vec3 specularRGB = specularColor.rgb;
         float shininess = specularColor.a;
+        if (isPattern > 0.5)
+        {
+            // Recompute specular from the pattern
+            specularRGB = vec3(length(color.rgb) * 0.15);
+            shininess = 16.0;
+        }
 
         // Point lights rows [0, pointLightCount)
         for (int i = 0; i < pointLightCount; i++)
@@ -146,7 +167,7 @@ void main()
             if (isLava < 0.5 && isColoredLava < 0.5)
             {
                 float nh = clamp(dot(N, normalize(ldir + toCamera)), 0.0, 1.0);
-                lightSpecular += specularColor.rgb * specularPower(nh, shininess) * nl * attenuation * lcolor.xyz;
+                lightSpecular += specularRGB * specularPower(nh, shininess) * nl * attenuation * lcolor.xyz;
             }
         }
 
@@ -175,7 +196,7 @@ void main()
             if (isLava < 0.5 && isColoredLava < 0.5)
             {
                 float nh = clamp(dot(N, normalize(ldir + toCamera)), 0.0, 1.0);
-                lightSpecular += specularColor.rgb * specularPower(nh, shininess) * nl * attenuation * cone * lcolor.xyz;
+                lightSpecular += specularRGB * specularPower(nh, shininess) * nl * attenuation * cone * lcolor.xyz;
             }
         }
 
@@ -188,7 +209,7 @@ void main()
         {
             float lightFactor = finalLight - clamp(ndl * -0.15, 0.0, 1.0);
             float lightSpecularSun = pow(clamp(dot(N, normalize(L - cameraToVertex)), 0.0, 1.0), shininess) * finalLight;
-            color.rgb = lightDiffuse * color.rgb + 0.5 * ambientTint * color.rgb + sun * (color.rgb * lightFactor + specularColor.rgb * lightSpecularSun) + lightSpecular;
+            color.rgb = lightDiffuse * color.rgb + 0.5 * ambientTint * color.rgb + sun * (color.rgb * lightFactor + specularRGB * lightSpecularSun) + lightSpecular;
         }
     }
 

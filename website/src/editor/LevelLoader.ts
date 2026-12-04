@@ -24,6 +24,18 @@ import textureGrapplableLavaURL from '@/assets/textures/grapplable_lava.png';
 import textureIceURL from '@/assets/textures/ice.png';
 import textureLavaURL from '@/assets/textures/lava.png';
 import textureLightURL from '@/assets/textures/light.png';
+import patternBasketWeaveURL from '@/assets/textures/pattern_basket_weave.png';
+import patternBrickURL from '@/assets/textures/pattern_brick.png';
+import patternCamouflageURL from '@/assets/textures/pattern_camouflage.png';
+import patternCheckerboardURL from '@/assets/textures/pattern_checkerboard.png';
+import patternChevronsURL from '@/assets/textures/pattern_chevrons.png';
+import patternDiamondsURL from '@/assets/textures/pattern_diamonds.png';
+import patternGridURL from '@/assets/textures/pattern_grid.png';
+import patternPolkaDotsURL from '@/assets/textures/pattern_polka_dots.png';
+import patternScalesURL from '@/assets/textures/pattern_scales.png';
+import patternSteppingStonesURL from '@/assets/textures/pattern_stepping_stones.png';
+import patternStripesURL from '@/assets/textures/pattern_stripes.png';
+import patternWavesURL from '@/assets/textures/pattern_waves.png';
 import textureSnowURL from '@/assets/textures/snow.png';
 import textureSoundURL from '@/assets/textures/sound.png';
 import textureSublevelTriggerURL from '@/assets/textures/sublevel_trigger.png';
@@ -52,6 +64,7 @@ import {
 	LevelNodeLight,
 	LevelNodeMaterial,
 	LevelNodeParticleEmitter,
+	LevelNodePattern,
 	LevelNodeShape,
 	LevelNodeSign,
 	LevelNodeSound,
@@ -122,10 +135,12 @@ type LevelNodeUniforms = {
 	fogEnabled: THREE.IUniform<number>;
 	isSelected: THREE.IUniform<boolean>;
 	specularColor: THREE.IUniform<[number, number, number, number]>;
+	patternBasis: THREE.IUniform<[number, number]>;
 	isLava: THREE.IUniform<number>;
 	isColoredLava: THREE.IUniform<number>;
 	isGradient: THREE.IUniform<number>;
 	isAdditive: THREE.IUniform<number>;
+	isPattern: THREE.IUniform<number>;
 	sunBrightness: THREE.IUniform<number>;
 	ambientTint: THREE.IUniform<[number, number, number]>;
 	diffuseColor2: THREE.IUniform<[number, number, number]>;
@@ -241,6 +256,7 @@ class LevelLoader {
 		this.config(options);
 
 		textureLoader = new THREE.TextureLoader();
+		loadPatternTextures();
 		gltfLoader = new GLTFLoader();
 		this.textLoader = new TextLoader();
 
@@ -908,6 +924,61 @@ class LevelLoader {
 					newMaterial.uniforms.colorTexture =
 						material.uniforms.colorTexture;
 
+					// Pattern
+					if (
+						(node.levelNodeStatic.material ?? 0) ===
+						root.COD.Level.LevelNodeMaterial.DEFAULT_COLORED
+					) {
+						const patternTexture = getPatternTexture(
+							node.levelNodeStatic.pattern,
+						);
+						if (patternTexture) {
+							newMaterial.uniforms.colorTexture = {
+								value: patternTexture,
+							};
+							newMaterial.uniforms.isPattern.value = 1.0;
+
+							const scale =
+								node.levelNodeStatic.patternScale ?? 1.0;
+							const rotationDegrees =
+								node.levelNodeStatic.patternRotation ?? 0.0;
+							const angle =
+								(rotationDegrees === 360.0
+									? 0.0
+									: rotationDegrees) *
+								(Math.PI / 180.0);
+							newMaterial.uniforms.patternBasis = {
+								value: [
+									Math.cos(angle) / scale,
+									Math.sin(angle) / scale,
+								],
+							};
+
+							const colors =
+								patternColorTable[
+									node.levelNodeStatic.pattern!
+								];
+							if (colors) {
+								// diffuseColor2 is the accent color
+								newMaterial.uniforms.diffuseColor2.value =
+									hexToLinearRGB(colors[1]);
+
+								// stored colors override the pattern
+								if (node.levelNodeStatic.color2) {
+									newMaterial.uniforms.diffuseColor2.value = [
+										node.levelNodeStatic.color2.r ?? 0,
+										node.levelNodeStatic.color2.g ?? 0,
+										node.levelNodeStatic.color2.b ?? 0,
+									];
+								}
+								if (!node.levelNodeStatic.color1) {
+									newMaterial.uniforms.diffuseColor.value =
+										hexToLinearRGB(colors[0]);
+								}
+							}
+						}
+					}
+
 					// Transparent
 					if (
 						((node.levelNodeStatic.material ?? 0) ==
@@ -1550,6 +1621,67 @@ class LevelLoader {
 	}
 }
 
+const patternTextures: Partial<Record<LevelNodePattern, THREE.Texture>> = {};
+
+// base and accent colors for patterns
+const patternColorTable: Partial<Record<LevelNodePattern, [number, number]>> = {
+	[LevelNodePattern.PATTERN_STRIPES]: [0x26272b, 0xffcd14],
+	[LevelNodePattern.PATTERN_CHEVRONS]: [0x005857, 0x91f8c5],
+	[LevelNodePattern.PATTERN_WAVES]: [0x2577a2, 0xfff0cd],
+	[LevelNodePattern.PATTERN_SCALES]: [0xb95231, 0xffe0aa],
+	[LevelNodePattern.PATTERN_CHECKERBOARD]: [0x252524, 0xfff1d8],
+	[LevelNodePattern.PATTERN_GRID]: [0x182e52, 0x57dfeb],
+	[LevelNodePattern.PATTERN_BRICK]: [0xf2d3a4, 0xbb572f],
+	[LevelNodePattern.PATTERN_STEPPING_STONES]: [0xe1cd9b, 0x606c71],
+	[LevelNodePattern.PATTERN_POLKA_DOTS]: [0x51254f, 0xca89ce],
+	[LevelNodePattern.PATTERN_DIAMONDS]: [0xfff1cf, 0xc92041],
+	[LevelNodePattern.PATTERN_BASKET_WEAVE]: [0x593a28, 0xd6ac72],
+	[LevelNodePattern.PATTERN_CAMOUFLAGE]: [0x354e32, 0xc5b581],
+};
+
+function hexToLinearRGB(hex: number): [number, number, number] {
+	const gammaToLinear = (c: number) => Math.pow(c, 2.2);
+	return [
+		gammaToLinear(((hex >> 16) & 0xff) / 255.0),
+		gammaToLinear(((hex >> 8) & 0xff) / 255.0),
+		gammaToLinear((hex & 0xff) / 255.0),
+	];
+}
+
+// loaded eagerly alongside the other textures
+function loadPatternTextures() {
+	const entries: [LevelNodePattern, string][] = [
+		[LevelNodePattern.PATTERN_STRIPES, patternStripesURL],
+		[LevelNodePattern.PATTERN_CHEVRONS, patternChevronsURL],
+		[LevelNodePattern.PATTERN_WAVES, patternWavesURL],
+		[LevelNodePattern.PATTERN_SCALES, patternScalesURL],
+		[LevelNodePattern.PATTERN_CHECKERBOARD, patternCheckerboardURL],
+		[LevelNodePattern.PATTERN_GRID, patternGridURL],
+		[LevelNodePattern.PATTERN_BRICK, patternBrickURL],
+		[LevelNodePattern.PATTERN_STEPPING_STONES, patternSteppingStonesURL],
+		[LevelNodePattern.PATTERN_POLKA_DOTS, patternPolkaDotsURL],
+		[LevelNodePattern.PATTERN_DIAMONDS, patternDiamondsURL],
+		[LevelNodePattern.PATTERN_BASKET_WEAVE, patternBasketWeaveURL],
+		[LevelNodePattern.PATTERN_CAMOUFLAGE, patternCamouflageURL],
+	];
+
+	for (const [pattern, url] of entries) {
+		const texture = textureLoader.load(url);
+		texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+		texture.colorSpace = THREE.SRGBColorSpace;
+		patternTextures[pattern] = texture;
+	}
+}
+
+function getPatternTexture(
+	pattern: LevelNodePattern | undefined,
+): THREE.Texture | undefined {
+	if (pattern === undefined || pattern === LevelNodePattern.PATTERN_NONE)
+		return undefined;
+
+	return patternTextures[pattern];
+}
+
 function getMaterialForTexture(
 	name: string,
 	tileFactor: number,
@@ -1577,10 +1709,12 @@ function getMaterialForTexture(
 		fogEnabled: { value: fogEnabled },
 		isSelected: { value: false },
 		specularColor: { value: specularColor },
+		patternBasis: { value: [1.0, 0.0] },
 		isLava: { value: isLava },
 		isColoredLava: { value: 0.0 },
 		isGradient: { value: 0.0 },
 		isAdditive: { value: 0.0 },
+		isPattern: { value: 0.0 },
 		sunBrightness: { value: 1.0 },
 		ambientTint: { value: [1.0, 1.0, 1.0] },
 		diffuseColor2: { value: [1.0, 1.0, 1.0] },
