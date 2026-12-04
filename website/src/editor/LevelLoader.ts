@@ -1812,7 +1812,7 @@ function buildMaterials(lights: Lights, options: LevelConfig) {
 		),
 		getMaterialForTexture(
 			textureGrapplableLavaURL,
-			0.1,
+			1.0,
 			SHADERS.levelVS,
 			SHADERS.levelFS,
 			[0.0, 0.0, 0.0, 1.0],
@@ -1834,10 +1834,10 @@ function buildMaterials(lights: Lights, options: LevelConfig) {
 		),
 		getMaterialForTexture(
 			textureDefaultColoredURL,
-			1.0,
+			0.5,
 			SHADERS.levelVS,
 			SHADERS.levelFS,
-			[0.15, 0.15, 0.15, 10.0],
+			[0.15, 0.15, 0.15, 16.0],
 			0.0,
 			0.0,
 			options.fog ? 1.0 : 0.0,
@@ -1943,7 +1943,7 @@ function buildMaterials(lights: Lights, options: LevelConfig) {
 		),
 		getMaterialForTexture(
 			textureDefaultColoredURL,
-			1.0,
+			0.5,
 			SHADERS.levelVS,
 			SHADERS.levelFS,
 			[0.4, 0.4, 0.4, 64.0],
@@ -1985,7 +1985,7 @@ function buildMaterials(lights: Lights, options: LevelConfig) {
 		}),
 		getMaterialForTexture(
 			textureSoundURL,
-			1.0,
+			3.0,
 			SHADERS.levelVS,
 			SHADERS.levelFS,
 			[0.4, 0.4, 0.4, 64.0],
@@ -1996,7 +1996,7 @@ function buildMaterials(lights: Lights, options: LevelConfig) {
 		),
 		getMaterialForTexture(
 			textureCodeURL,
-			1.0,
+			3.0,
 			SHADERS.levelVS,
 			SHADERS.levelFS,
 			[0.4, 0.4, 0.4, 64.0],
@@ -2009,7 +2009,7 @@ function buildMaterials(lights: Lights, options: LevelConfig) {
 		altStartDirectionMaterial,
 		getMaterialForTexture(
 			textureLightURL,
-			1.0,
+			3.0,
 			SHADERS.levelVS,
 			SHADERS.levelFS,
 			[0.4, 0.4, 0.4, 64.0],
