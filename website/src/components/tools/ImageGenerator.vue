@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import { generate_pixel_art } from '@/tools/image';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -42,7 +44,7 @@ export default defineComponent({
 				greedy,
 			);
 
-			const obj = createLevel([node], 'Image', 'Generated with GRAB Tools', [
+			const obj = new_level([node], 'Image', 'Generated with GRAB Tools', [
 				'.index',
 				'GRAB Tools',
 			]);

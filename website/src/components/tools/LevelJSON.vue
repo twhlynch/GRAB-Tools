@@ -1,5 +1,6 @@
 <script lang="ts">
-import { decodeLevel, downloadJSON, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadJSON, downloadLevel } from '@/common/downloads';
+import { decodeLevel, encodeLevel } from '@grab-tools/core/levels';
 import { Level } from '@grab-tools/level-format/proto';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
@@ -27,7 +28,7 @@ export default defineComponent({
 				}
 			}
 			async function level_to_json(f: File): Promise<void> {
-				const json = await decodeLevel(f);
+				const json = decodeLevel(await f.arrayBuffer());
 				if (json) {
 					downloadJSON(json, f.name.replace(/\.(json|level)/, ''));
 				}

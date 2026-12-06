@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, decodeLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import { compile } from '@/tools/compiler';
+import { decodeLevel, encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -42,14 +44,14 @@ export default defineComponent({
 
 			const nodes = await Promise.all(
 				files.map(async (file) => {
-					const level = await decodeLevel(file);
+					const level = decodeLevel(await file.arrayBuffer());
 					return level?.levelNodes ?? [];
 				}),
 			);
 
 			const result = compile(nodes, { group, spacing });
 
-			const level = createLevel(result, title, description, creators, checkpoints);
+			const level = new_level(result, title, description, creators, checkpoints);
 
 			const encoded = encodeLevel(level);
 			if (!encoded) return;

@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import svg from '@/tools/svg';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -22,7 +24,7 @@ export default defineComponent({
 			const nodes = await svg.svg(file, 600);
 			if (!nodes) return;
 
-			const obj = createLevel(nodes, 'SVG', 'Generated with GRAB Tools', [
+			const obj = new_level(nodes, 'SVG', 'Generated with GRAB Tools', [
 				'.index',
 				'GRAB Tools',
 			]);

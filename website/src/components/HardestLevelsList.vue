@@ -1,5 +1,5 @@
 <script lang="ts">
-import { downloadLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
 import CheckmarkIcon from '@/icons/CheckmarkIcon.vue';
 import CrossIcon from '@/icons/CrossIcon.vue';
 import DownloadIcon from '@/icons/DownloadIcon.vue';

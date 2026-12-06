@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import midi from '@/tools/midi';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -41,7 +43,7 @@ export default defineComponent({
 			);
 			if (!nodes) return;
 
-			const obj = createLevel(nodes, 'MIDI: ' + file.name, 'Generated with GRAB Tools', [
+			const obj = new_level(nodes, 'MIDI: ' + file.name, 'Generated with GRAB Tools', [
 				'TheTrueFax',
 				'GRAB Tools',
 			]);

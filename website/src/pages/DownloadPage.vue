@@ -1,5 +1,5 @@
 <script lang="ts">
-import { downloadLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
 import { useUserStore } from '@/stores/user';
 import downloads from '@/tools/downloads';
 import { mapState } from 'pinia';

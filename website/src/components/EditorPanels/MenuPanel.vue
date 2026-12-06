@@ -1,13 +1,6 @@
 <script lang="ts">
-import { recursiveUngroup } from '@/common/group';
-import {
-	ambienceSettings,
-	createLevel,
-	decodeLevel,
-	downloadJSON,
-	downloadLevel,
-	encodeLevel,
-} from '@/common/levels';
+import { downloadJSON, downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import { unmodded_root } from '@/common/root';
 import { FreeControls } from '@/editor/FreeControls';
 import { material_menu, shape_menu, type_menu } from '@/editor/menuUtils';
@@ -24,7 +17,8 @@ import { obj } from '@/tools/obj';
 import signs from '@/tools/signs';
 import svg from '@/tools/svg';
 import video from '@/tools/video';
-import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import { levelNodeGroupFrom, recursiveUngroup } from '@grab-tools/core/group';
+import { ambienceSettings, decodeLevel, encodeLevel } from '@grab-tools/core/levels';
 import {
 	materials,
 	random_ambience,
@@ -344,7 +338,7 @@ export default defineComponent({
 		},
 		load_new_level() {
 			this.modifier((_) => {
-				return createLevel();
+				return new_level();
 			});
 		},
 		async open_level_file(e: Event) {
@@ -352,7 +346,7 @@ export default defineComponent({
 			if (!files.length) return;
 
 			const file = files[0]!;
-			const json = await decodeLevel(file);
+			const json = decodeLevel(await file.arrayBuffer());
 			if (!json) return;
 
 			this.modifier((_) => {
@@ -397,7 +391,7 @@ export default defineComponent({
 				const configStore = useConfigStore();
 				return configStore.default_level
 					? deepClone(configStore.default_level)
-					: createLevel();
+					: new_level();
 			});
 		},
 		open_templates() {
@@ -454,7 +448,7 @@ export default defineComponent({
 						);
 					}
 				}
-				const level = createLevel(
+				const level = new_level(
 					nodes,
 					'The Cheat Sheet',
 					`All possible types for v${this.$config.FORMAT_VERSION} All objects are neon and transparent`,
@@ -493,7 +487,7 @@ export default defineComponent({
 			if (!files.length) return;
 
 			const file = files[0]!;
-			const json = await decodeLevel(file);
+			const json = decodeLevel(await file.arrayBuffer());
 			this.insert_selection_nodes(json?.levelNodes ?? []);
 		},
 		async diff_level(e: Event) {
@@ -501,7 +495,7 @@ export default defineComponent({
 			if (!files.length) return;
 
 			const file = files[0]!;
-			const json = await decodeLevel(file);
+			const json = decodeLevel(await file.arrayBuffer());
 			if (!json) return;
 
 			this.modifier((level) => {

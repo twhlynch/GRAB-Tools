@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import { obj } from '@/tools/obj';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -31,7 +33,7 @@ export default defineComponent({
 
 			const nodes = await obj(objFile, mode, mtlFile);
 
-			const level = createLevel(nodes, '3D Model', 'Generated with GRAB Tools', [
+			const level = new_level(nodes, '3D Model', 'Generated with GRAB Tools', [
 				'.index',
 				'GRAB Tools',
 			]);

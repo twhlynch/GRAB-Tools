@@ -1,5 +1,7 @@
 <script lang="ts">
-import { createLevel, decodeLevel } from '@/common/levels';
+import { new_level } from '@/common/levels';
+import { decodeLevel } from '@grab-tools/core/levels';
+
 import { get_protobuf, set_protobuf } from '@/common/root';
 import { markRawStrict, StrictRaw } from '@/common/vue';
 import { Input, InputResults, PopupOptions } from '@/components/EditorPanels/inputs';
@@ -89,12 +91,12 @@ export default defineComponent({
 					const blob = new Blob([level], {
 						type: 'application/octet-stream',
 					});
-					const data = await decodeLevel(blob);
-					this.json = markRawStrict(data ?? createLevel());
+					const data = decodeLevel(await blob.arrayBuffer());
+					this.json = markRawStrict(data ?? new_level());
 				}
 			} else {
 				this.json = markRawStrict(
-					this.default_level ? deepClone(this.default_level) : createLevel(),
+					this.default_level ? deepClone(this.default_level) : new_level(),
 				);
 			}
 
@@ -171,7 +173,7 @@ export default defineComponent({
 					const file = files[0]!;
 					let data = null;
 					if (file.name.endsWith('.level')) {
-						data = await decodeLevel(file);
+						data = decodeLevel(await file.arrayBuffer());
 					} else if (file.name.endsWith('.json')) {
 						data = json_parse(await file.text());
 					}
@@ -181,7 +183,7 @@ export default defineComponent({
 					for (const file of files) {
 						let data: Level | null = null;
 						if (file.name.endsWith('.level')) {
-							data = await decodeLevel(file);
+							data = decodeLevel(await file.arrayBuffer());
 						} else if (file.name.endsWith('.json')) {
 							data = json_parse(await file.text());
 						}
@@ -201,7 +203,7 @@ export default defineComponent({
 				const blob = new Blob([level], {
 					type: 'application/octet-stream',
 				});
-				const json = await decodeLevel(blob);
+				const json = decodeLevel(await blob.arrayBuffer());
 				if (json) this.set_json(json);
 			}
 		},

@@ -1,7 +1,9 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import ProgressBar from '@/components/ProgressBar.vue';
 import video from '@/tools/video';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -43,7 +45,7 @@ export default defineComponent({
 				return;
 			}
 
-			const obj = createLevel(video_nodes, 'Video', 'Generated with GRAB Tools', [
+			const obj = new_level(video_nodes, 'Video', 'Generated with GRAB Tools', [
 				'.index',
 				'GRAB Tools',
 			]);

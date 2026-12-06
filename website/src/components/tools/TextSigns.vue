@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import signs from '@/tools/signs';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -18,7 +20,7 @@ export default defineComponent({
 
 			const nodes = signs.signs(text, mode === 'animated');
 
-			const level = createLevel(nodes, 'Signs', 'Generated with GRAB Tools', [
+			const level = new_level(nodes, 'Signs', 'Generated with GRAB Tools', [
 				'.index',
 				'GRAB Tools',
 			]);

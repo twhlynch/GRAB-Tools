@@ -1,10 +1,10 @@
 <script lang="ts">
-import { decodeLevel } from '@/common/levels';
 import GeneralPopup from '@/components/GeneralPopup.vue';
 import RefreshedIcon from '@/icons/RefreshedIcon.vue';
 import { user_levels_request } from '@/requests/UserLevelsRequest';
 import { useUserStore } from '@/stores/user';
 import downloads from '@/tools/downloads';
+import { decodeLevel } from '@grab-tools/core/levels';
 import { Level } from '@grab-tools/level-format/proto';
 import { LevelDetails } from '@grab-tools/network/types';
 import { mapState } from 'pinia';
@@ -78,7 +78,7 @@ export default defineComponent({
 			const blob = new Blob([data], {
 				type: 'application/octet-stream',
 			});
-			return await decodeLevel(blob);
+			return decodeLevel(await blob.arrayBuffer());
 		},
 		async open(level: LevelDetails) {
 			const json = await this.load_level(level);

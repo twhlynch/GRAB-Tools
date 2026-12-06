@@ -1,5 +1,5 @@
 <script lang="ts">
-import { ungroupNode } from '@/common/group';
+import { copy_object_id } from '@/common/clipboard';
 import * as roots from '@/common/root';
 import { markRawStrict, StrictRaw } from '@/common/vue';
 import AnimationPanel from '@/components/EditorPanels/AnimationPanel.vue';
@@ -43,7 +43,7 @@ import EditorPage from '@/pages/EditorPage.vue';
 import { useConfigStore } from '@/stores/config';
 import { play_sound } from '@/tools/sfxr';
 import { create_connection, PropertyType } from '@grab-tools/core/connections';
-import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import { levelNodeGroupFrom, ungroupNode } from '@grab-tools/core/group';
 import { isLevelNodeObject, LevelNodeObject } from '@grab-tools/core/levelNodes';
 import { animation } from '@grab-tools/level-format/helpers';
 import {
@@ -88,11 +88,6 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { defineComponent } from 'vue';
 import type { Menu } from './menu';
-
-function copy_object_id(object: LevelNodeObject) {
-	const id = object.userData.id;
-	void navigator.clipboard.writeText(String(id));
-}
 
 export default defineComponent({
 	components: {

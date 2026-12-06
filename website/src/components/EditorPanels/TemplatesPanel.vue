@@ -1,6 +1,6 @@
 <script lang="ts">
-import { decodeLevel } from '@/common/levels';
 import downloads from '@/tools/downloads';
+import { decodeLevel } from '@grab-tools/core/levels';
 import { add_nodes } from '@grab-tools/core/utils';
 import { Level } from '@grab-tools/level-format/proto';
 import { defineComponent } from 'vue';
@@ -211,7 +211,7 @@ export default defineComponent({
 			const blob = new Blob([level], {
 				type: 'application/octet-stream',
 			});
-			const json = await decodeLevel(blob);
+			const json = decodeLevel(await blob.arrayBuffer());
 			return json;
 		},
 		toggle(name: string) {

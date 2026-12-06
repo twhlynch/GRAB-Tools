@@ -1,6 +1,8 @@
 <script lang="ts">
-import { createLevel, downloadLevel, encodeLevel } from '@/common/levels';
+import { downloadLevel } from '@/common/downloads';
+import { new_level } from '@/common/levels';
 import audio from '@/tools/audio';
+import { encodeLevel } from '@grab-tools/core/levels';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 
@@ -25,7 +27,7 @@ export default defineComponent({
 			const node = await audio.audio(file, samples);
 			if (!node) return;
 
-			const obj = createLevel([node], 'Audio', 'Generated with GRAB Tools', [
+			const obj = new_level([node], 'Audio', 'Generated with GRAB Tools', [
 				'SFX2GL',
 				'GRAB Tools',
 			]);
