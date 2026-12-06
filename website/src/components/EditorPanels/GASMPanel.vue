@@ -1,4 +1,5 @@
 <script lang="ts">
+import { markRawStrict, StrictRaw } from '@/common/vue';
 import { asm_to_json, json_to_asm } from '@/editor/AssemblyConversion';
 import build_editor from '@/editor/EditorSetup';
 import {
@@ -13,7 +14,6 @@ import { highlightSelectionMatches, searchKeymap } from '@codemirror/search';
 import { EditorSelection } from '@codemirror/state';
 import { LevelNodeWith } from '@grab-tools/level-format/nodes';
 import { LevelNodeGASM } from '@grab-tools/level-format/proto';
-import { markRawStrict, StrictRaw } from '@grab-tools/level-loader/utils';
 import { vim } from '@replit/codemirror-vim';
 import { basicSetup, EditorView } from 'codemirror';
 import { mapState } from 'pinia';

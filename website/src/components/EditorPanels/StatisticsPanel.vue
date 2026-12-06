@@ -1,10 +1,11 @@
 <script lang="ts">
+import { unmodded_root } from '@/common/root';
 import StatsIcon from '@/icons/StatsIcon.vue';
+import { materials, shapes } from '@grab-tools/core/utils';
 import { LevelNodeKey } from '@grab-tools/level-format/nodes';
 import { LevelNodeMaterial, LevelNodeShape } from '@grab-tools/level-format/proto';
 import { LevelData } from '@grab-tools/level-loader/LevelLoader';
 import { LevelNodeObject } from '@grab-tools/level-loader/levelNodes';
-import { materials, shapes } from '@grab-tools/level-loader/utils';
 import { defineComponent } from 'vue';
 
 type LevelNodeSuffix = LevelNodeKey extends `levelNode${infer S}` ? S : never;
@@ -67,8 +68,9 @@ export default defineComponent({
 				`${LevelNodeShape}`,
 				LevelNodeObject[],
 			][]) {
-				const name = Object.keys(shapes()).find(
-					(k) => shapes()[k as keyof typeof LevelNodeShape] === Number(shape),
+				const name = Object.keys(shapes(unmodded_root())).find(
+					(k) =>
+						shapes(unmodded_root())[k as keyof typeof LevelNodeShape] === Number(shape),
 				) as keyof typeof LevelNodeShape | undefined;
 
 				if (!name || Number(shape) < LevelNodeShape.CUBE) continue;
@@ -86,8 +88,10 @@ export default defineComponent({
 				`${LevelNodeMaterial}`,
 				LevelNodeObject[],
 			][]) {
-				const name = Object.keys(materials()).find(
-					(k) => materials()[k as keyof typeof LevelNodeMaterial] === Number(material),
+				const name = Object.keys(materials(unmodded_root())).find(
+					(k) =>
+						materials(unmodded_root())[k as keyof typeof LevelNodeMaterial] ===
+						Number(material),
 				) as keyof typeof LevelNodeMaterial | undefined;
 
 				if (!name || Number(material) === LevelNodeMaterial.TRIGGER) continue;

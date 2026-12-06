@@ -1,3 +1,4 @@
+import { load } from '@/common/root';
 import { DIRECTIVES, get_instruction_name } from '@/editor/AssemblyConversion';
 import {
 	acceptCompletion,
@@ -10,7 +11,6 @@ import { keymap } from '@codemirror/view';
 import { SPECIAL_REGISTERS } from '@grab-tools/core/registers';
 import { LevelNodeWith } from '@grab-tools/level-format/nodes';
 import { LevelNodeGASM } from '@grab-tools/level-format/proto';
-import { load } from '@grab-tools/level-loader/root';
 import { EditorView } from 'codemirror';
 
 const instruction_map = load().COD.Level.InstructionData.Type;

@@ -1,18 +1,3 @@
-import * as THREE from 'three';
-import { GLTF, GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import * as SHADERS from './assets/shaders/shaders';
-
-import modelConeURL from './assets/models/cone.gltf';
-import modelCubeURL from './assets/models/cube.gltf';
-import modelCylinderURL from './assets/models/cylinder.gltf';
-import modelPrismURL from './assets/models/prism.gltf';
-import modelPyramidURL from './assets/models/pyramid.gltf';
-import modelPyramid4URL from './assets/models/pyramid4.gltf';
-import modelSignURL from './assets/models/sign.gltf';
-import modelSphereURL from './assets/models/sphere.gltf';
-import modelStartDirectionURL from './assets/models/start_direction.glb';
-import modelStartEndURL from './assets/models/start_end.gltf';
-
 import {
 	isLevelNode,
 	LevelNodeKey,
@@ -38,6 +23,9 @@ import {
 	LevelNodeStatic,
 	LevelNodeTrigger,
 } from '@grab-tools/level-format/proto';
+import { Root } from '@grab-tools/level-format/root';
+import * as THREE from 'three';
+import { GLTF, GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {
 	ambienceFromProto,
 	AmbienceSettingsData,
@@ -45,6 +33,17 @@ import {
 	defaultAmbience,
 	sunDirectionThree,
 } from './AmbienceLoader';
+import modelConeURL from './assets/models/cone.gltf';
+import modelCubeURL from './assets/models/cube.gltf';
+import modelCylinderURL from './assets/models/cylinder.gltf';
+import modelPrismURL from './assets/models/prism.gltf';
+import modelPyramidURL from './assets/models/pyramid.gltf';
+import modelPyramid4URL from './assets/models/pyramid4.gltf';
+import modelSignURL from './assets/models/sign.gltf';
+import modelSphereURL from './assets/models/sphere.gltf';
+import modelStartDirectionURL from './assets/models/start_direction.glb';
+import modelStartEndURL from './assets/models/start_end.gltf';
+import * as SHADERS from './assets/shaders/shaders';
 import textureBouncingURL from './assets/textures/bouncing.png';
 import textureCodeURL from './assets/textures/code.png';
 import textureDefaultURL from './assets/textures/default.png';
@@ -73,11 +72,9 @@ import textureSoundURL from './assets/textures/sound.png';
 import textureSublevelTriggerURL from './assets/textures/sublevel_trigger.png';
 import textureTriggerURL from './assets/textures/trigger.png';
 import textureWoodURL from './assets/textures/wood.png';
-import { LevelNodeObject, Root } from './levelNodes';
+import { LevelNodeObject } from './levelNodes';
 import { Lights } from './Lights';
-import { load } from './root';
 import { TextLoader } from './TextLoader';
-import { materials as material_types, shapes as shape_types } from './utils';
 
 let textureLoader: THREE.TextureLoader;
 let gltfLoader: GLTFLoader;
@@ -181,8 +178,16 @@ type ObjectMaterialsList = [
 	LevelNodeShaderMaterial, // light
 ];
 
-export function levelData(): LevelData {
-	const root = load();
+// protobuf root provider supplied by the consumer
+export interface RootProvider {
+	/** current root, includes injected modded types */
+	load(): Root;
+	/** vanilla root without modded types */
+	unmodded_root(): Root;
+}
+
+export function levelData(roots: RootProvider): LevelData {
+	const root = roots.load();
 
 	const level: LevelData = {
 		level: {},
@@ -191,10 +196,14 @@ export function levelData(): LevelData {
 			all: [],
 			animated: [],
 			material: Object.fromEntries(
-				Object.values(material_types()).map((value) => [value, []]),
+				Object.values(
+					roots.unmodded_root().COD.Level.LevelNodeMaterial,
+				).map((value) => [value, []]),
 			),
 			shape: Object.fromEntries(
-				Object.values(shape_types()).map((value) => [value, []]),
+				Object.values(
+					roots.unmodded_root().COD.Level.LevelNodeShape,
+				).map((value) => [value, []]),
 			),
 			defaultSpawn: undefined,
 			namedSpawns: {},
@@ -249,7 +258,10 @@ class LevelLoader {
 	objectMaterials: ObjectMaterialsList = undefined!;
 	skyMaterial: THREE.ShaderMaterial = undefined!;
 
-	constructor(options: Partial<LevelConfig> = {}) {
+	constructor(
+		private roots: RootProvider,
+		options: Partial<LevelConfig> = {},
+	) {
 		this.config(options);
 
 		textureLoader = new THREE.TextureLoader();
@@ -288,7 +300,7 @@ class LevelLoader {
 			this.objects[2]!.rotateX(Math.PI / 2); // start arrow
 		});
 
-		this.root = load();
+		this.root = this.roots.load();
 
 		const { materials, objectMaterials, skyMaterial } = buildMaterials(
 			new Lights(),
@@ -304,7 +316,7 @@ class LevelLoader {
 	}
 
 	async load(data: Uint8Array | Level): Promise<LevelData> {
-		const level = levelData();
+		const level = levelData(this.roots);
 
 		const { root, shapes, objects, materials, objectMaterials } = this;
 

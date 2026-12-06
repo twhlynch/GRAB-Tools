@@ -1,4 +1,6 @@
+import { unmodded_root } from '@/common/root';
 import { Menu } from '@/components/EditorPanels/menu';
+import { format_type, materials, shapes } from '@grab-tools/core/utils';
 import {
 	LevelNodeKey,
 	levelNodeMetadata,
@@ -7,7 +9,6 @@ import {
 	LevelNodeMaterial,
 	LevelNodeShape,
 } from '@grab-tools/level-format/proto';
-import { format_type, materials, shapes } from '@grab-tools/level-loader/utils';
 
 export function shape_menu(func: (shape: LevelNodeShape) => void): Menu {
 	return {
@@ -15,13 +16,13 @@ export function shape_menu(func: (shape: LevelNodeShape) => void): Menu {
 			Array.from(
 				{
 					length:
-						Object.entries(shapes()).length -
-						shapes().__END_OF_SPECIAL_PARTS__ -
+						Object.entries(shapes(unmodded_root())).length -
+						shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ -
 						1,
 				},
 				(_, i) => {
 					return [
-						format_type(shapes()[1000 + i]!),
+						format_type(shapes(unmodded_root())[1000 + i]!),
 						{
 							func: () => {
 								func(1000 + i);
@@ -41,11 +42,11 @@ export function material_menu(
 		...Object.fromEntries(
 			Array.from(
 				{
-					length: Object.entries(materials()).length,
+					length: Object.entries(materials(unmodded_root())).length,
 				},
 				(_, i) => {
 					return [
-						format_type(materials()[i]!),
+						format_type(materials(unmodded_root())[i]!),
 						{
 							func: () => {
 								func(i);

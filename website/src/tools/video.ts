@@ -1,5 +1,7 @@
+import { unmodded_root } from '@/common/root';
 import { asm_to_json } from '@/editor/AssemblyConversion';
 import { create_connection } from '@grab-tools/core/connections';
+import { materials } from '@grab-tools/core/utils';
 import {
 	LevelNodeWith,
 	levelNodeWithGASM,
@@ -12,7 +14,6 @@ import {
 	LevelNodeGASM,
 	LevelNodeStatic,
 } from '@grab-tools/level-format/proto';
-import { materials } from '@grab-tools/level-loader/utils';
 
 const FRAME_INTERVAL = Math.round(1000 / 24);
 
@@ -259,7 +260,7 @@ function build_code_video(
 	height: number,
 	callback: (percent: number) => void,
 ): LevelNode[] | null {
-	const { DEFAULT_COLORED } = materials();
+	const { DEFAULT_COLORED } = materials(unmodded_root());
 	const MAX_INSTRUCTIONS_PER_FRAME = 80;
 	const PIXELS_PER_CODE_BLOCK = Math.floor(
 		// (LIMIT - (sleep, goto, label) - 1) / |{r, g, b}|

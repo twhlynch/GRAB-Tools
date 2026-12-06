@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
 import { Font, FontLoader } from 'three/addons/loaders/FontLoader.js';
+import font_data from './assets/fonts/Roboto_Regular.json';
 
 const SIGN_LABEL_WIDTH_PX = 1024;
 const SIGN_LABEL_HEIGHT_PX = 730;
@@ -168,16 +169,8 @@ export class TextLoader {
 	fontPromise: Promise<void>;
 
 	constructor() {
-		this.fontPromise = new Promise<Font>((resolve, reject) => {
-			new FontLoader().load(
-				'/fonts/Roboto_Regular.json',
-				resolve,
-				undefined,
-				reject,
-			);
-		}).then((font) => {
-			this.font = font;
-		});
+		this.font = new FontLoader().parse(font_data);
+		this.fontPromise = Promise.resolve();
 	}
 
 	async load() {

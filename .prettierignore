@@ -5,7 +5,7 @@
 pnpm-lock.yaml
 
 website/src/tools/triangle_partition.ts
-website/public/fonts/Roboto_Regular.json
+**/fonts/Roboto_Regular.json
 
 website/src-tauri
 

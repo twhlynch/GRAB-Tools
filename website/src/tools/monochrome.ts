@@ -1,9 +1,9 @@
+import { traverse_node } from '@grab-tools/core/utils';
 import {
 	Color,
 	LevelNode,
 	LevelNodeMaterial,
 } from '@grab-tools/level-format/proto';
-import { traverse_node } from '@grab-tools/level-loader/utils';
 
 export function monochrome(nodes: LevelNode[]) {
 	nodes.forEach((n) => {

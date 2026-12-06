@@ -1,6 +1,6 @@
+import { load } from '@/common/root';
 import { StreamLanguage } from '@codemirror/language';
 import { SPECIAL_REGISTERS } from '@grab-tools/core/registers';
-import { load } from '@grab-tools/level-loader/root';
 import { get_instruction_name } from './AssemblyConversion';
 
 const instruction_map = load().COD.Level.InstructionData.Type;

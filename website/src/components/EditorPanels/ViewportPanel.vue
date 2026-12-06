@@ -1,5 +1,7 @@
 <script lang="ts">
 import { ungroupNode } from '@/common/group';
+import * as roots from '@/common/root';
+import { markRawStrict, StrictRaw } from '@/common/vue';
 import AnimationPanel from '@/components/EditorPanels/AnimationPanel.vue';
 import ContextMenu from '@/components/EditorPanels/ContextMenu.vue';
 import GASMPanel from '@/components/EditorPanels/GASMPanel.vue';
@@ -42,6 +44,7 @@ import { useConfigStore } from '@/stores/config';
 import { play_sound } from '@/tools/sfxr';
 import { create_connection, PropertyType } from '@grab-tools/core/connections';
 import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import { isLevelNodeObject, LevelNodeObject } from '@grab-tools/core/levelNodes';
 import { animation } from '@grab-tools/level-format/helpers';
 import {
 	isLevelNodeCrumbling,
@@ -79,18 +82,17 @@ import {
 	LevelNodeTrigger,
 } from '@grab-tools/level-format/proto';
 import { levelData, LevelLoader } from '@grab-tools/level-loader/LevelLoader';
-import { isLevelNodeObject, LevelNodeObject } from '@grab-tools/level-loader/levelNodes';
-import {
-	copy_object_id,
-	markRawStrict,
-	object_contains,
-	StrictRaw,
-} from '@grab-tools/level-loader/utils';
+import { object_contains } from '@grab-tools/shared/three';
 import { append, deepClone } from '@grab-tools/shared/utils';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { defineComponent } from 'vue';
 import type { Menu } from './menu';
+
+function copy_object_id(object: LevelNodeObject) {
+	const id = object.userData.id;
+	void navigator.clipboard.writeText(String(id));
+}
 
 export default defineComponent({
 	components: {
@@ -152,7 +154,7 @@ export default defineComponent({
 			is_touch_interaction: false,
 			mouseup_fired: false,
 			right_click_dragged: false,
-			level: markRawStrict(levelData()),
+			level: markRawStrict(levelData(roots)),
 			editing_json: undefined as StrictRaw<LevelNodeObject> | undefined,
 			editing_gasm: undefined as StrictRaw<LevelNodeObject<LevelNodeGASM>> | undefined,
 			editing_parent: undefined as
@@ -169,7 +171,7 @@ export default defineComponent({
 		};
 	},
 	mounted() {
-		window._levelLoader ??= new LevelLoader();
+		window._levelLoader ??= new LevelLoader(roots);
 
 		const configStore = useConfigStore();
 		const config = configStore.editor_config;

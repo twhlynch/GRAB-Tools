@@ -10,6 +10,12 @@
 		"typecheck": "tsc --noEmit"
 	},
 	"dependencies": {
-		"@grab-tools/level-format": "workspace:*"
+		"@grab-tools/level-format": "workspace:*",
+		"@grab-tools/level-loader": "workspace:*",
+		"@grab-tools/shared": "workspace:*",
+		"three": "^0.159.0"
+	},
+	"devDependencies": {
+		"@types/three": "^0.159.0"
 	}
 }

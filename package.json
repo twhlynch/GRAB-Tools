@@ -15,7 +15,7 @@
 		"format:check": "prettier --check .",
 		"check": "pnpm typecheck && pnpm lint && pnpm format",
 		"tauri": "pnpm --filter @grab-tools/website tauri",
-		"proto": "pnpm exec pbts -i packages/level-loader/src/assets/proto.proto -o packages/level-format/src/proto.ts && echo 'You will have to manually clean up the file as it may have errors'",
+		"proto": "pnpm exec pbts -i packages/level-format/src/assets/proto.proto -o packages/level-format/src/proto.ts && echo 'You will have to manually clean up the file as it may have errors'",
 		"helpers": "jiti scripts/generate-helpers.ts && pnpm exec prettier --write packages/level-format/src/helpers.ts",
 		"nodes": "jiti scripts/generate-node-helpers.ts && pnpm exec prettier --write packages/level-format/src/nodes.ts"
 	},

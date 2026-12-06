@@ -3,8 +3,7 @@
 	"compilerOptions": {
 		"lib": ["ES2023", "DOM", "DOM.Iterable"],
 		"paths": {
-			"@grab-tools/level-format/*": ["../level-format/src/*"],
-			"@grab-tools/shared/*": ["../shared/src/*"]
+			"@grab-tools/level-format/*": ["../level-format/src/*"]
 		}
 	},
 	"exclude": ["node_modules"]

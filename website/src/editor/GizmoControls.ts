@@ -1,8 +1,8 @@
-import { levelNodeData } from '@grab-tools/level-format/nodes';
 import {
 	isLevelNodeObject,
 	LevelNodeObject,
-} from '@grab-tools/level-loader/levelNodes';
+} from '@grab-tools/core/levelNodes';
+import { levelNodeData } from '@grab-tools/level-format/nodes';
 import * as THREE from 'three';
 import { TransformControls } from 'three/addons/controls/TransformControls.js';
 

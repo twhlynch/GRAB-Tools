@@ -1,7 +1,7 @@
+import { load } from '@/common/root';
 import { DOMAIN, FORMAT_VERSION } from '@/config';
+import { ambienceSettings } from '@grab-tools/core/utils';
 import { Level, LevelNode } from '@grab-tools/level-format/proto';
-import { load } from '@grab-tools/level-loader/root';
-import { ambienceSettings } from '@grab-tools/level-loader/utils';
 
 export { ambienceSettings };
 

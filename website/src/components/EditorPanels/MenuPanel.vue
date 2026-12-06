@@ -8,6 +8,7 @@ import {
 	downloadLevel,
 	encodeLevel,
 } from '@/common/levels';
+import { unmodded_root } from '@/common/root';
 import { FreeControls } from '@/editor/FreeControls';
 import { material_menu, shape_menu, type_menu } from '@/editor/menuUtils';
 import EditorPage from '@/pages/EditorPage.vue';
@@ -24,6 +25,14 @@ import signs from '@/tools/signs';
 import svg from '@/tools/svg';
 import video from '@/tools/video';
 import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import {
+	materials,
+	random_ambience,
+	random_material,
+	random_shape,
+	shapes,
+	traverse_node,
+} from '@grab-tools/core/utils';
 import { animation, animationFrame } from '@grab-tools/level-format/helpers';
 import {
 	isLevelNodeStatic,
@@ -54,16 +63,7 @@ import {
 	LevelNodeMaterial,
 	LevelNodeShape,
 } from '@grab-tools/level-format/proto';
-import {
-	json_parse,
-	materials,
-	random_ambience,
-	random_material,
-	random_shape,
-	shapes,
-	traverse_node,
-} from '@grab-tools/level-loader/utils';
-import { append, deepClone } from '@grab-tools/shared/utils';
+import { append, deepClone, json_parse } from '@grab-tools/shared/utils';
 import { mapActions, mapState } from 'pinia';
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
@@ -421,19 +421,19 @@ export default defineComponent({
 			this.modifier((_) => {
 				const modded_shapes = [
 					null,
-					...Object.values(shapes()),
-					shapes().__END_OF_SPECIAL_PARTS__ + 1,
-					shapes().__END_OF_SPECIAL_PARTS__ + 2,
-					shapes().__END_OF_SPECIAL_PARTS__ + 3,
+					...Object.values(shapes(unmodded_root())),
+					shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 1,
+					shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 2,
+					shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 3,
 				];
 				const modded_materials = [
 					null,
-					...Object.values(materials()),
+					...Object.values(materials(unmodded_root())),
 					...Array.from(
 						{
-							length: Object.values(materials()).length * 2 - 1 - 1,
+							length: Object.values(materials(unmodded_root())).length * 2 - 1 - 1,
 						},
-						(__, i) => i - Object.values(materials()).length + 1 + 1,
+						(__, i) => i - Object.values(materials(unmodded_root())).length + 1 + 1,
 					),
 				];
 
@@ -987,8 +987,8 @@ export default defineComponent({
 			});
 		},
 		open_material_convert_menu() {
-			const convertable_materials = Object.values(materials())
-				.filter((m) => m !== materials().TRIGGER)
+			const convertable_materials = Object.values(materials(unmodded_root()))
+				.filter((m) => m !== materials(unmodded_root()).TRIGGER)
 				.map(String);
 			this.popup(
 				[
@@ -1025,8 +1025,8 @@ export default defineComponent({
 						type: 'option',
 						options: [
 							'from',
-							...Object.values(shapes())
-								.slice(shapes().__END_OF_SPECIAL_PARTS__ + 1)
+							...Object.values(shapes(unmodded_root()))
+								.slice(shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 1)
 								.map(String),
 						],
 					},
@@ -1034,8 +1034,8 @@ export default defineComponent({
 						type: 'option',
 						options: [
 							'to',
-							...Object.values(shapes())
-								.slice(shapes().__END_OF_SPECIAL_PARTS__ + 1)
+							...Object.values(shapes(unmodded_root()))
+								.slice(shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 1)
 								.map(String),
 						],
 					},
@@ -1116,7 +1116,7 @@ export default defineComponent({
 		randomize_materials() {
 			this.modify_selectable_nodes((node) => {
 				if (node.levelNodeStatic) {
-					node.levelNodeStatic.material = random_material();
+					node.levelNodeStatic.material = random_material(unmodded_root());
 				}
 			});
 		},
@@ -1124,7 +1124,7 @@ export default defineComponent({
 			this.modify_selectable_nodes((node) => {
 				if (levelNodeHasKey(node, 'shape')) {
 					const data = levelNodeData(node);
-					data.shape = random_shape();
+					data.shape = random_shape(unmodded_root());
 				}
 			});
 		},

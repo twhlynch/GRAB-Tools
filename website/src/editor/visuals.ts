@@ -1,4 +1,10 @@
 import {
+	isLevelNodeObject,
+	LevelNodeObject,
+	LineWithConnectionData,
+} from '@grab-tools/core/levelNodes';
+import { Vector3toTHREE } from '@grab-tools/core/utils';
+import {
 	triggerTargetData,
 	triggerTargetHasKey,
 } from '@grab-tools/level-format/nodes';
@@ -8,12 +14,6 @@ import {
 	LevelNodeTrigger,
 } from '@grab-tools/level-format/proto';
 import { LevelData } from '@grab-tools/level-loader/LevelLoader';
-import {
-	isLevelNodeObject,
-	LevelNodeObject,
-	LineWithConnectionData,
-} from '@grab-tools/level-loader/levelNodes';
-import { Vector3toTHREE } from '@grab-tools/level-loader/utils';
 import {
 	Box3,
 	BoxGeometry,

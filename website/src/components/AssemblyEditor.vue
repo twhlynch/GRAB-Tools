@@ -1,7 +1,7 @@
 <script lang="ts">
+import { markRawStrict, StrictRaw } from '@/common/vue';
 import { BaseEditor, EditorConstructor } from '@/editor/GASMEditor';
 import { ViewUpdate } from '@codemirror/view';
-import { markRawStrict, StrictRaw } from '@grab-tools/level-loader/utils';
 import { defineComponent, PropType } from 'vue';
 
 export default defineComponent({

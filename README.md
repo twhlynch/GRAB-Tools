@@ -79,6 +79,7 @@ Development helper scripts in `scripts/`:
 | ------------------------------------- | ----------------------------------- |
 | `bump-version.sh major\|minor\|patch` | Bump the project version and commit |
 | `generate.sh`                         | Run proto helpers codegen           |
+| `downscale-textures.sh`               | Downscale level loader textures     |
 | `publish-meta.sh`                     | Upload APK to Meta                  |
 | `copy-lobbies.sh`                     | Copy lobbys from GRAB               |
 
@@ -98,33 +99,38 @@ Development helper scripts in `scripts/`:
 ├─ scripts/                    # scripts for development
 │  ├─ bump-version.sh          # bump version in packages and tauri
 │  ├─ copy-lobbies.sh          # copy lobbies from GRAB
+│  ├─ downscale-textures.sh    # downscale level loader textures
 │  ├─ generate.sh              # run proto helpers codegen
 │  ├─ publish-meta.sh          # upload apk to meta
 │  ├─ generate-helpers.ts      # generator run by pnpm helpers
 │  └─ generate-node-helpers.ts # generator run by pnpm nodes
 ├─ packages/                   # shared library packages
-│  ├─ level-format/            # generated level protocol types & helpers
+│  ├─ level-format/            # level protobuf schema, types & helpers
 │  │  ├─ src/                  # TS source
+│  │  │  └─ assets/proto.proto # level protobuf definition
 │  │  ├─ package.json          # package config and dependencies
 │  │  └─ tsconfig.json         # typescript config
-│  ├─ level-loader/            # 3d level loader, renderer helpers & assets
+│  ├─ level-loader/            # 3d level loading, renderers & assets
+│  │  ├─ src/                  # TS source
+│  │  │  └─ assets/            # level loader assets
+│  │  │     ├─ fonts/          # sign font
+│  │  │     ├─ models/         # levelnode models
+│  │  │     ├─ shaders/        # level shaders
+│  │  │     └─ textures/       # game textures
+│  │  ├─ package.json          # package config and dependencies
+│  │  └─ tsconfig.json         # typescript config
 │  ├─ network/                 # networking related types
 │  ├─ shared/                  # generic ts helper functions
-│  └─ core/                    # custom level/GASM helper code
+│  └─ core/                    # protobuf root, level helpers & GASM code
 ├─ website/                    # website package
 │  ├─ public/                  # public website assets
-│  │  ├─ fonts/                # fonts
 │  │  ├─ gasm/                 # grab assembly samples
 │  │  ├─ images/               # images
 │  │  ├─ levels/               # levels for editor templates
 │  │  └─ favicon.png           # website icon
 │  ├─ src/                     # website sources
 │  │  ├─ assets/               # built in assets
-│  │  │  ├─ bookmarklets/      # javascript bookmarklet sources
-│  │  │  ├─ models/            # level models
-│  │  │  ├─ proto/             # level protobuf definition
-│  │  │  ├─ shaders/           # editor shaders
-│  │  │  └─ textures/          # level textures
+│  │  │  └─ bookmarklets/      # javascript bookmarklet sources
 │  │  ├─ common/               # common js & ts code
 │  │  ├─ components/           # vue components
 │  │  │  ├─ EditorPanels/      # components for the json editor

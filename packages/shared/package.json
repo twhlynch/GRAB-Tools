@@ -8,5 +8,11 @@
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit"
+	},
+	"dependencies": {
+		"three": "^0.159.0"
+	},
+	"devDependencies": {
+		"@types/three": "^0.159.0"
 	}
 }
