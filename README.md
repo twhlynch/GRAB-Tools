@@ -102,12 +102,13 @@ Development helper scripts in `scripts/`:
 │  ├─ publish-meta.sh          # upload apk to meta
 │  ├─ generate-helpers.ts      # generator run by pnpm helpers
 │  └─ generate-node-helpers.ts # generator run by pnpm nodes
-├─ lib/                        # shared library package
-│  ├─ src/                     # library sources
-│  │  ├─ common/               # common js & ts code
-│  │  └─ generated/            # generated helper functions and types
-│  ├─ package.json             # package config and dependencies
-│  └─ tsconfig.json            # typescript config
+├─ packages/                   # shared library packages
+│  ├─ level-format/            # generated level protocol types & helpers
+│  │  ├─ src/                  # TS source
+│  │  ├─ package.json          # package config and dependencies
+│  │  └─ tsconfig.json         # typescript config
+│  ├─ network/                 # networking related types
+│  └─ core/                    # custom level/GASM helper code
 ├─ website/                    # website package
 │  ├─ public/                  # public website assets
 │  │  ├─ fonts/                # fonts

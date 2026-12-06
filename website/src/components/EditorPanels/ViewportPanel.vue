@@ -50,9 +50,9 @@ import TranslateIcon from '@/icons/TranslateIcon.vue';
 import EditorPage from '@/pages/EditorPage.vue';
 import { useConfigStore } from '@/stores/config';
 import { play_sound } from '@/tools/sfxr';
-import { create_connection, PropertyType } from '@grab-tools/lib/common/connections';
-import { levelNodeGroupFrom } from '@grab-tools/lib/common/group';
-import { animation } from '@grab-tools/lib/generated/helpers';
+import { create_connection, PropertyType } from '@grab-tools/core/connections';
+import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import { animation } from '@grab-tools/level-format/helpers';
 import {
 	isLevelNodeCrumbling,
 	isLevelNodeFinish,
@@ -75,7 +75,7 @@ import {
 	triggerTargetWithLight,
 	triggerTargetWithSound,
 	triggerTargetWithSubLevel,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Level,
 	LevelNode,
@@ -87,7 +87,7 @@ import {
 	LevelNodeSound,
 	LevelNodeStatic,
 	LevelNodeTrigger,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { defineComponent } from 'vue';

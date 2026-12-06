@@ -10,8 +10,8 @@ interface Interface {
 	props: string[];
 }
 
-const input_file = path.resolve('lib/src/generated/proto.ts');
-const output_file = path.resolve('lib/src/generated/nodes.ts');
+const input_file = path.resolve('packages/level-format/src/proto.ts');
+const output_file = path.resolve('packages/level-format/src/nodes.ts');
 
 const source_text = fs.readFileSync(input_file, 'utf8');
 

@@ -8,12 +8,12 @@ import {
 import { completionPath, javascript } from '@codemirror/lang-javascript';
 import { EditorSelection } from '@codemirror/state';
 import { keymap, placeholder } from '@codemirror/view';
-import { Level } from '@grab-tools/lib/generated/proto';
+import { Level } from '@grab-tools/level-format/proto';
 import { EditorView } from 'codemirror';
 
-import { levelNodeGroupFrom } from '@grab-tools/lib/common/group';
-import * as helpers from '@grab-tools/lib/generated/helpers';
-import * as nodes from '@grab-tools/lib/generated/nodes';
+import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import * as helpers from '@grab-tools/level-format/helpers';
+import * as nodes from '@grab-tools/level-format/nodes';
 
 const terminal_context = {
 	...helpers,

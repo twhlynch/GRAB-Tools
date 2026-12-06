@@ -1,6 +1,6 @@
 <script lang="ts">
 import { decodeLevel, downloadJSON, downloadLevel, encodeLevel } from '@/common/levels';
-import { Level } from '@grab-tools/lib/generated/proto';
+import { Level } from '@grab-tools/level-format/proto';
 import { defineComponent } from 'vue';
 import ToolTemplate from './ToolTemplate.vue';
 

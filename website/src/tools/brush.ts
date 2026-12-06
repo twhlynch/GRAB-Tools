@@ -3,8 +3,8 @@ import type { Tool, ViewportInterface } from '@/editor/Tool';
 import {
 	levelNodeData,
 	LevelNodeWithAny,
-} from '@grab-tools/lib/generated/nodes';
-import type { Level } from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/nodes';
+import type { Level } from '@grab-tools/level-format/proto';
 import * as THREE from 'three';
 
 interface BrushItem {

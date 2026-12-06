@@ -1,5 +1,5 @@
 {
-	"name": "@grab-tools/lib",
+	"name": "@grab-tools/level-format",
 	"version": "0.30.0",
 	"private": true,
 	"type": "module",

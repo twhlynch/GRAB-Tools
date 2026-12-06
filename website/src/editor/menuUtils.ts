@@ -3,11 +3,11 @@ import { Menu } from '@/components/EditorPanels/menu';
 import {
 	LevelNodeKey,
 	levelNodeMetadata,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	LevelNodeMaterial,
 	LevelNodeShape,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 export function shape_menu(func: (shape: LevelNodeShape) => void): Menu {
 	return {

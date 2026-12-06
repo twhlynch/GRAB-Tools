@@ -1,5 +1,5 @@
 import type { LevelNodeObject } from '@/common/levelNodes';
-import type { Level, LevelNodeGroup } from '@grab-tools/lib/generated/proto';
+import type { Level, LevelNodeGroup } from '@grab-tools/level-format/proto';
 import type { Camera, Scene, WebGLRenderer } from 'three';
 import type GizmoControls from './GizmoControls';
 import type { LevelData } from './LevelLoader';

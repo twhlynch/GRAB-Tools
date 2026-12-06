@@ -1,6 +1,6 @@
 <script lang="ts">
 import PreviewImagePlaceholderIcon from '@/icons/PreviewImagePlaceholderIcon.vue';
-import { CustomLevelDetails } from '@grab-tools/lib/data/types';
+import { CustomLevelDetails } from '@grab-tools/network/types';
 import { defineComponent, PropType } from 'vue';
 
 export default defineComponent({

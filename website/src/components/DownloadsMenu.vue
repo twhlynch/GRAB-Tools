@@ -6,7 +6,7 @@ import { list_request } from '@/requests/ListRequest';
 import { set_allow_downloads_request } from '@/requests/SetAllowDownloadsRequest';
 import { user_levels_request } from '@/requests/UserLevelsRequest';
 import { useUserStore } from '@/stores/user';
-import { LevelDetails } from '@grab-tools/lib/data/types';
+import { LevelDetails } from '@grab-tools/network/types';
 import { mapState } from 'pinia';
 import { defineComponent } from 'vue';
 

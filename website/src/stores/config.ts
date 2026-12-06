@@ -1,4 +1,4 @@
-import { Level } from '@grab-tools/lib/generated/proto';
+import { Level } from '@grab-tools/level-format/proto';
 import { defineStore } from 'pinia';
 
 export const useConfigStore = defineStore('config', {

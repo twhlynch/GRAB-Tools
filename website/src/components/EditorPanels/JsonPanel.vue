@@ -7,7 +7,7 @@ import { json } from '@codemirror/lang-json';
 import { foldGutter } from '@codemirror/language';
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search';
 import { EditorSelection } from '@codemirror/state';
-import { LevelNode } from '@grab-tools/lib/generated/proto';
+import { LevelNode } from '@grab-tools/level-format/proto';
 import { EditorView } from 'codemirror';
 import { defineComponent } from 'vue';
 

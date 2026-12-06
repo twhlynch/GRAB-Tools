@@ -1,5 +1,5 @@
-import { LevelNodeWith } from '@grab-tools/lib/generated/nodes';
-import { LevelNodeSign } from '@grab-tools/lib/generated/proto';
+import { LevelNodeWith } from '@grab-tools/level-format/nodes';
+import { LevelNodeSign } from '@grab-tools/level-format/proto';
 
 function signs(text: string, animated: boolean) {
 	const nodes = animated

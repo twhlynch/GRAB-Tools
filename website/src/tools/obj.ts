@@ -2,12 +2,12 @@ import {
 	animation,
 	animationFrame,
 	color,
-} from '@grab-tools/lib/generated/helpers';
+} from '@grab-tools/level-format/helpers';
 import {
 	LevelNodeWith,
 	levelNodeWithParticleEmitter,
 	levelNodeWithStatic,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Color,
 	LevelNode,
@@ -15,7 +15,7 @@ import {
 	LevelNodeParticleEmitter,
 	LevelNodeShape,
 	LevelNodeStatic,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import * as THREE from 'three';
 import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js';
 import {

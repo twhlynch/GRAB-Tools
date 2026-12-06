@@ -1,11 +1,10 @@
-import { add_register, RegisterType } from '../common/registers';
 import {
 	levelNodeGASMConnection,
 	programmablePropertyData,
 	programmablePropertyDataComponent,
 	registerData,
-} from '../generated/helpers';
-import { LevelNodeWith } from '../generated/nodes';
+} from '@grab-tools/level-format/helpers';
+import { LevelNodeWith } from '@grab-tools/level-format/nodes';
 import {
 	ConnectionType,
 	LevelNode,
@@ -14,7 +13,8 @@ import {
 	ProgramData,
 	ProgrammablePropertyData,
 	ProgrammablePropertyDataComponent,
-} from '../generated/proto';
+} from '@grab-tools/level-format/proto';
+import { add_register, RegisterType } from './registers';
 
 // props on ProgrammablePropertyData that are {}
 export type PropertyType = {

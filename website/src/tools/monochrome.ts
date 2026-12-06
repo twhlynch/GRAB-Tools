@@ -3,7 +3,7 @@ import {
 	Color,
 	LevelNode,
 	LevelNodeMaterial,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 export function monochrome(nodes: LevelNode[]) {
 	nodes.forEach((n) => {

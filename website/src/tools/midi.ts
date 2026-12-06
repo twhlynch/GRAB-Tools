@@ -1,4 +1,4 @@
-import { animation, animationFrame } from '@grab-tools/lib/generated/helpers';
+import { animation, animationFrame } from '@grab-tools/level-format/helpers';
 import {
 	LevelNodeWith,
 	levelNodeWithSound,
@@ -7,7 +7,7 @@ import {
 	triggerSourceWithBasic,
 	triggerTargetWithAnimation,
 	triggerTargetWithSound,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	LevelNode,
 	LevelNodeSound,
@@ -19,7 +19,7 @@ import {
 	TriggerTargetMode,
 	TriggerTargetSoundMode,
 	Vector,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { Midi, Track } from '@tonejs/midi';
 import { Drum, get_instrument, Instrument } from './instrument_map';
 

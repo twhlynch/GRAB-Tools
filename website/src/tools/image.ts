@@ -1,19 +1,19 @@
-import { levelNodeGroupFrom } from '@grab-tools/lib/common/group';
+import { levelNodeGroupFrom } from '@grab-tools/core/group';
 import {
 	animation,
 	animationFrame,
 	quaternion,
-} from '@grab-tools/lib/generated/helpers';
+} from '@grab-tools/level-format/helpers';
 import {
 	levelNodeWithParticleEmitter,
 	levelNodeWithStatic,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Color,
 	LevelNode,
 	LevelNodeMaterial,
 	LevelNodeShape,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { greedy_mesh } from './greedy_mesh';
 
 type Mode = 'cubes' | 'particles';

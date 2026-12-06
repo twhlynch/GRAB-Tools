@@ -5,7 +5,7 @@ import {
 	LevelNodeMaterial,
 	LevelNodeShape,
 	Vector,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { Object3D, Vector3 } from 'three';
 import { markRaw, type Raw } from 'vue';
 import { LevelNodeObject } from './levelNodes';

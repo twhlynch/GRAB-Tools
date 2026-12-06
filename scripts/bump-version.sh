@@ -1,17 +1,24 @@
 #!/usr/bin/env bash
 
+# workspace packages that get bumped alongside the root
+packages=(
+	website
+	packages/level-format
+	packages/network
+	packages/core
+)
+
 # get old version from package.json
 old_version=$(node -p "require('./website/package.json').version")
 
 # update with pnpm
 pnpm version "$1" --no-git-tag-version
 pnpm config set git-checks false
-cd website
-pnpm version "$1" --no-git-tag-version
-cd -
-cd lib
-pnpm version "$1" --no-git-tag-version
-cd -
+for pkg in "${packages[@]}"; do
+	cd "$pkg"
+	pnpm version "$1" --no-git-tag-version
+	cd -
+done
 pnpm config set git-checks true
 
 # get new version from package.json
@@ -40,5 +47,12 @@ cargo check
 cd -
 
 # add modified files and commit
-git add package.json pnpm-lock.yaml pnpm-workspace.yaml website/package.json lib/package.json website/src-tauri/Cargo.toml website/src-tauri/Cargo.lock website/src-tauri/gen/android/app/tauri.properties
+git add \
+	pnpm-lock.yaml \
+	pnpm-workspace.yaml \
+	website/src-tauri/Cargo.toml \
+	website/src-tauri/Cargo.lock \
+	website/src-tauri/gen/android/app/tauri.properties \
+	package.json \
+	"${packages[@]/%//package.json}"
 git commit -m "chore: bump version to ${new_version}"

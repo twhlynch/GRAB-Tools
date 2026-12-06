@@ -1,5 +1,12 @@
-import { levelNodeData, levelNodeWithGroup } from '../generated/nodes';
-import { LevelNode, LevelNodeGroup, Vector } from '../generated/proto';
+import {
+	levelNodeData,
+	levelNodeWithGroup,
+} from '@grab-tools/level-format/nodes';
+import {
+	LevelNode,
+	LevelNodeGroup,
+	Vector,
+} from '@grab-tools/level-format/proto';
 
 export function levelNodeGroupFrom(
 	overrides: Partial<LevelNodeGroup> &

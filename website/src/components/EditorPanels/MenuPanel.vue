@@ -34,8 +34,8 @@ import { obj } from '@/tools/obj';
 import signs from '@/tools/signs';
 import svg from '@/tools/svg';
 import video from '@/tools/video';
-import { levelNodeGroupFrom } from '@grab-tools/lib/common/group';
-import { animation, animationFrame } from '@grab-tools/lib/generated/helpers';
+import { levelNodeGroupFrom } from '@grab-tools/core/group';
+import { animation, animationFrame } from '@grab-tools/level-format/helpers';
 import {
 	isLevelNodeStatic,
 	levelNodeData,
@@ -58,13 +58,13 @@ import {
 	triggerTargetWithLight,
 	triggerTargetWithSound,
 	triggerTargetWithSubLevel,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Level,
 	LevelNode,
 	LevelNodeMaterial,
 	LevelNodeShape,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { mapActions, mapState } from 'pinia';
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';

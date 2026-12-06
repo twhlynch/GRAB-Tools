@@ -51,7 +51,7 @@ import {
 	isLevelNode,
 	LevelNodeKey,
 	LevelNodeTypeFor,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Level,
 	LevelNode,
@@ -71,7 +71,7 @@ import {
 	LevelNodeStart,
 	LevelNodeStatic,
 	LevelNodeTrigger,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import {
 	ambienceFromProto,
 	AmbienceSettingsData,

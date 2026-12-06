@@ -2,7 +2,7 @@ import { LevelNodeObject } from '@/common/levelNodes';
 import {
 	LevelNodeLight,
 	LevelNodeLightType,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import {
 	DataTexture,
 	FloatType,

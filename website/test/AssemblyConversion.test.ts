@@ -2,8 +2,8 @@ import { asm_to_json, json_to_asm } from '@/editor/AssemblyConversion';
 import {
 	create_connection,
 	PropertyType,
-} from '@grab-tools/lib/common/connections';
-import { levelNodeWithGASM } from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/core/connections';
+import { levelNodeWithGASM } from '@grab-tools/level-format/nodes';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';

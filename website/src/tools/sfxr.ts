@@ -1,4 +1,4 @@
-import { SoundGeneratorParameters } from '@grab-tools/lib/generated/proto';
+import { SoundGeneratorParameters } from '@grab-tools/level-format/proto';
 import { sfxr } from 'jsfxr';
 
 // missing some keys:

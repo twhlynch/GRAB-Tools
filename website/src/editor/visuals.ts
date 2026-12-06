@@ -8,12 +8,12 @@ import { LevelData } from '@/editor/LevelLoader';
 import {
 	triggerTargetData,
 	triggerTargetHasKey,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	LevelNodeGASM,
 	LevelNodeGroup,
 	LevelNodeTrigger,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import {
 	Box3,
 	BoxGeometry,

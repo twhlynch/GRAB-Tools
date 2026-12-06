@@ -8,8 +8,14 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'@': fileURLToPath(new URL('./src/', import.meta.url)),
-			'@grab-tools/lib': fileURLToPath(
-				new URL('../lib/src/', import.meta.url),
+			'@grab-tools/core': fileURLToPath(
+				new URL('../packages/core/src/', import.meta.url),
+			),
+			'@grab-tools/network': fileURLToPath(
+				new URL('../packages/network/src/', import.meta.url),
+			),
+			'@grab-tools/level-format': fileURLToPath(
+				new URL('../packages/level-format/src/', import.meta.url),
 			),
 		},
 	},

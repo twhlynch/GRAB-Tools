@@ -2,7 +2,7 @@ import { SERVER_URL } from '@/config';
 import { revoke_access_token_request } from '@/requests/RevokeAccessTokenRequest';
 import { user_info_request } from '@/requests/UserInfoRequest';
 import { useCookiesStore } from '@/stores/cookies';
-import { UserInfo } from '@grab-tools/lib/data/types';
+import { UserInfo } from '@grab-tools/network/types';
 import { setUser } from '@sentry/vue';
 import { defineStore } from 'pinia';
 

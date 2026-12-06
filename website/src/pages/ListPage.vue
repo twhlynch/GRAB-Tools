@@ -8,7 +8,7 @@ import PeopleIcon from '@/icons/PeopleIcon.vue';
 import { add_hardest_level_request } from '@/requests/AddHardestLevelRequest';
 import { get_hardest_levels_request, ListRowData } from '@/requests/GetHardestLevelsRequest';
 import { useUserStore } from '@/stores/user';
-import { CustomLevelDetails } from '@grab-tools/lib/data/types';
+import { CustomLevelDetails } from '@grab-tools/network/types';
 import { mapState } from 'pinia';
 import { defineComponent } from 'vue';
 import { Metric, metricDict, MetricKey, metricKeys } from './metrics';

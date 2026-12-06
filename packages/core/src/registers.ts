@@ -1,4 +1,7 @@
-import { LevelNodeGASMConnection, ProgramData } from '../generated/proto';
+import {
+	LevelNodeGASMConnection,
+	ProgramData,
+} from '@grab-tools/level-format/proto';
 
 // key of ProgramData matching /^.*Registers$/
 export type RegisterType = {

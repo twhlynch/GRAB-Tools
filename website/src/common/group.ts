@@ -3,14 +3,14 @@ import {
 	levelNodeData,
 	LevelNodeTypesExcept,
 	LevelNodeWith,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	LevelNode,
 	LevelNodeFinish,
 	LevelNodeGroup,
 	LevelNodeLobbyTerminal,
 	LevelNodeStart,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { Quaternion, Vector3 } from 'three';
 import { append } from './utils';
 

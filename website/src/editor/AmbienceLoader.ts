@@ -3,7 +3,7 @@ import {
 	Color,
 	Vector,
 	Vector2,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { Euler, MathUtils, Vector3 } from 'three';
 
 type ColorData = [number, number, number, number];

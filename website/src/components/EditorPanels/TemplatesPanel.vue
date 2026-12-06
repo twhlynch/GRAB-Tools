@@ -2,7 +2,7 @@
 import { decodeLevel } from '@/common/levels';
 import { add_nodes } from '@/common/utils';
 import downloads from '@/tools/downloads';
-import { Level } from '@grab-tools/lib/generated/proto';
+import { Level } from '@grab-tools/level-format/proto';
 import { defineComponent } from 'vue';
 
 type Template = { name: string } & (

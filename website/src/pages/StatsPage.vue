@@ -33,7 +33,7 @@ import UserIcon from '@/icons/UserIcon.vue';
 import WarningIcon from '@/icons/WarningIcon.vue';
 import WrenchIcon from '@/icons/WrenchIcon.vue';
 import { useUserStore } from '@/stores/user';
-import { CustomLevelDetails } from '@grab-tools/lib/data/types';
+import { CustomLevelDetails } from '@grab-tools/network/types';
 import { mapState } from 'pinia';
 import { Component, defineComponent } from 'vue';
 

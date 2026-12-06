@@ -1,18 +1,18 @@
 import { materials } from '@/common/utils';
 import { asm_to_json } from '@/editor/AssemblyConversion';
-import { create_connection } from '@grab-tools/lib/common/connections';
+import { create_connection } from '@grab-tools/core/connections';
 import {
 	LevelNodeWith,
 	levelNodeWithGASM,
 	levelNodeWithStatic,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Animation,
 	AnimationFrame,
 	LevelNode,
 	LevelNodeGASM,
 	LevelNodeStatic,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 const FRAME_INTERVAL = Math.round(1000 / 24);
 

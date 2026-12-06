@@ -1,20 +1,20 @@
 import { deepClone, traverse_node } from '@/common/utils';
 import { asm_to_json } from '@/editor/AssemblyConversion';
-import { create_connection } from '@grab-tools/lib/common/connections';
-import { levelNodeGroupFrom } from '@grab-tools/lib/common/group';
+import { create_connection } from '@grab-tools/core/connections';
+import { levelNodeGroupFrom } from '@grab-tools/core/group';
 import {
 	levelNodeData,
 	levelNodeWithGASM,
 	levelNodeWithTrigger,
 	triggerSourceWithBasic,
 	triggerTargetWithGASM,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	LevelNode,
 	LevelNodeShape,
 	TriggerSourceBasicType,
 	TriggerTargetGASMMode,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 async function makeGun(nodes: LevelNode[]) {
 	if (nodes.length !== 2) {

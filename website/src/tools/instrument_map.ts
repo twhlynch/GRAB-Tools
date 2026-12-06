@@ -1,7 +1,7 @@
 import {
 	SoundGeneratorParameters,
 	SoundGeneratorParametersWaveType,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 export interface Instrument {
 	name: string;

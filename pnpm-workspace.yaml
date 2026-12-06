@@ -1,6 +1,6 @@
 packages:
   - website
-  - lib
+  - packages/*
 
 allowBuilds:
   esbuild: true

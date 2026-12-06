@@ -12,8 +12,8 @@ import { foldGutter } from '@codemirror/language';
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search';
 import { EditorSelection, EditorState } from '@codemirror/state';
 import { EditorView, ViewUpdate } from '@codemirror/view';
-import { create_connection } from '@grab-tools/lib/common/connections';
-import { levelNodeWithGASM } from '@grab-tools/lib/generated/nodes';
+import { create_connection } from '@grab-tools/core/connections';
+import { levelNodeWithGASM } from '@grab-tools/level-format/nodes';
 import { vim } from '@replit/codemirror-vim';
 import { basicSetup } from 'codemirror';
 

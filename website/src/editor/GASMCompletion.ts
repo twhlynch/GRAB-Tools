@@ -8,9 +8,9 @@ import {
 	CompletionResult,
 } from '@codemirror/autocomplete';
 import { keymap } from '@codemirror/view';
-import { SPECIAL_REGISTERS } from '@grab-tools/lib/common/registers';
-import { LevelNodeWith } from '@grab-tools/lib/generated/nodes';
-import { LevelNodeGASM } from '@grab-tools/lib/generated/proto';
+import { SPECIAL_REGISTERS } from '@grab-tools/core/registers';
+import { LevelNodeWith } from '@grab-tools/level-format/nodes';
+import { LevelNodeGASM } from '@grab-tools/level-format/proto';
 import { EditorView } from 'codemirror';
 
 const instruction_map = load().COD.Level.InstructionData.Type;

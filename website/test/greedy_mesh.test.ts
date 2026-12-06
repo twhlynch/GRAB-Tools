@@ -1,10 +1,10 @@
 import { greedy_mesh } from '@/tools/greedy_mesh';
-import { levelNodeWithStatic } from '@grab-tools/lib/generated/nodes';
+import { levelNodeWithStatic } from '@grab-tools/level-format/nodes';
 import {
 	LevelNode,
 	LevelNodeMaterial,
 	LevelNodeShape,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { describe, expect, it } from 'vitest';
 
 function black(x: number, y: number, z: number) {

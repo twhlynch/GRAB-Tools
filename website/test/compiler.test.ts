@@ -1,5 +1,5 @@
 import { compile } from '@/tools/compiler';
-import { levelNodeGroupFrom } from '@grab-tools/lib/common/group';
+import { levelNodeGroupFrom } from '@grab-tools/core/group';
 import {
 	levelNodeWithFinish,
 	levelNodeWithGASM,
@@ -7,7 +7,7 @@ import {
 	levelNodeWithStart,
 	levelNodeWithTrigger,
 	triggerTargetWithAnimation,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.hoisted(() => {

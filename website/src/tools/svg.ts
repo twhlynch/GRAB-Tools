@@ -2,13 +2,13 @@ import { append } from '@/common/utils';
 import {
 	LevelNodeWith,
 	levelNodeWithStatic,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Color,
 	LevelNodeMaterial,
 	LevelNodeShape,
 	LevelNodeStatic,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import * as THREE from 'three';
 
 async function svg(file: File, complexity: number) {

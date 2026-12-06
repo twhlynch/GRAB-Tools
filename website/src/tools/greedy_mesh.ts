@@ -1,15 +1,15 @@
-import { color, vector } from '@grab-tools/lib/generated/helpers';
+import { color, vector } from '@grab-tools/level-format/helpers';
 import {
 	LevelNodeWith,
 	levelNodeWithStatic,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Color,
 	LevelNode,
 	LevelNodeShape,
 	LevelNodeStatic,
 	Vector,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 // keys for maps
 function pos_key(p: Vector): string {

@@ -1,5 +1,5 @@
 import { obj } from '@/tools/obj';
-import { color } from '@grab-tools/lib/generated/helpers';
+import { color } from '@grab-tools/level-format/helpers';
 import { describe, expect, it } from 'vitest';
 
 function file(string: string) {

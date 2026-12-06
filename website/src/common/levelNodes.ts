@@ -5,7 +5,7 @@ import {
 	LevelNodeTypes,
 	LevelNodeWith,
 	LevelNodeWithAny,
-} from '@grab-tools/lib/generated/nodes';
+} from '@grab-tools/level-format/nodes';
 import {
 	Animation,
 	InstructionDataType,
@@ -13,7 +13,7 @@ import {
 	LevelNodeMaterial,
 	LevelNodeShape,
 	OperandDataType,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 import { Root as PBRoot, Type } from 'protobufjs';
 import {
 	BoxGeometry,

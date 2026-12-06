@@ -19,7 +19,7 @@ import { useConfigStore } from '@/stores/config';
 import { useUserStore } from '@/stores/user';
 import { compile } from '@/tools/compiler';
 import downloads from '@/tools/downloads';
-import { Level } from '@grab-tools/lib/generated/proto';
+import { Level } from '@grab-tools/level-format/proto';
 import { mapState } from 'pinia';
 import { defineComponent } from 'vue';
 

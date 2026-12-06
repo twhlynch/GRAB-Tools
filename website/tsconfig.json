@@ -3,7 +3,9 @@
 	"compilerOptions": {
 		"paths": {
 			"@/*": ["./src/*"],
-			"@grab-tools/lib/*": ["../lib/src/*"]
+			"@grab-tools/core/*": ["../packages/core/src/*"],
+			"@grab-tools/network/*": ["../packages/network/src/*"],
+			"@grab-tools/level-format/*": ["../packages/level-format/src/*"]
 		},
 		"lib": ["ES2023", "DOM", "DOM.Iterable"]
 	},

@@ -1,7 +1,7 @@
 <script lang="ts">
 import { StrictRaw, markRawStrict } from '@/common/utils';
 import { Terminal } from '@/editor/Terminal';
-import { Level } from '@grab-tools/lib/generated/proto';
+import { Level } from '@grab-tools/level-format/proto';
 import { defineComponent } from 'vue';
 
 export default defineComponent({

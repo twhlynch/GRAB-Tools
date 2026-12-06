@@ -1,7 +1,7 @@
 import { load } from '@/common/root';
 import { append } from '@/common/utils';
-import { SPECIAL_REGISTERS } from '@grab-tools/lib/common/registers';
-import { LevelNodeWith } from '@grab-tools/lib/generated/nodes';
+import { SPECIAL_REGISTERS } from '@grab-tools/core/registers';
+import { LevelNodeWith } from '@grab-tools/level-format/nodes';
 import {
 	InstructionData,
 	InstructionDataType,
@@ -9,7 +9,7 @@ import {
 	LevelNodeGASMConnection,
 	OperandData,
 	ProgramData,
-} from '@grab-tools/lib/generated/proto';
+} from '@grab-tools/level-format/proto';
 
 const instruction_map = load().COD.Level.InstructionData.Type;
 const operand_map = load().COD.Level.OperandData.Type;
