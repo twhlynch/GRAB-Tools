@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-TEXTURES_DIR="website/src/assets/textures"
+TEXTURES_DIR="packages/level-loader/src/assets/textures"
 
 for file in "$TEXTURES_DIR"/*.png; do
 	# check size

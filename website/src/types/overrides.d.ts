@@ -1,5 +1,5 @@
-import { Root } from '@/common/levelNodes';
-import { LevelLoader } from '@/editor/LevelLoader';
+import { LevelLoader } from '@grab-tools/level-loader/LevelLoader';
+import { Root } from '@grab-tools/level-loader/levelNodes';
 import { Reactive } from 'vue';
 
 type Severity = 'message' | 'warning' | 'error' | 'misuse';

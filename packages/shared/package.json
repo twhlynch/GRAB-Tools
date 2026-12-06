@@ -1,0 +1,12 @@
+{
+	"name": "@grab-tools/shared",
+	"version": "0.30.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		"./*": "./src/*"
+	},
+	"scripts": {
+		"typecheck": "tsc --noEmit"
+	}
+}

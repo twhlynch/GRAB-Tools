@@ -1,10 +1,10 @@
-import { append, deepClone } from '@/common/utils';
 import type { Tool, ViewportInterface } from '@/editor/Tool';
 import {
 	levelNodeData,
 	LevelNodeWithAny,
 } from '@grab-tools/level-format/nodes';
 import type { Level } from '@grab-tools/level-format/proto';
+import { append, deepClone } from '@grab-tools/shared/utils';
 import * as THREE from 'three';
 
 interface BrushItem {

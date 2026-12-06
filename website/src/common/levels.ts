@@ -1,6 +1,9 @@
-import { load } from '@/common/root';
 import { DOMAIN, FORMAT_VERSION } from '@/config';
-import { Color, Level, LevelNode } from '@grab-tools/level-format/proto';
+import { Level, LevelNode } from '@grab-tools/level-format/proto';
+import { load } from '@grab-tools/level-loader/root';
+import { ambienceSettings } from '@grab-tools/level-loader/utils';
+
+export { ambienceSettings };
 
 export async function decodeLevel(buffer: Blob): Promise<Level | null> {
 	try {
@@ -131,48 +134,5 @@ export function createLevel(
 			fogDensity,
 		),
 		levelNodes: nodes,
-	};
-}
-
-export function ambienceSettings(
-	horizon?: Color,
-	zenith?: Color,
-	sunAltitude?: number,
-	sunAzimuth?: number,
-	sunSize?: number,
-	fogDensity?: number,
-) {
-	if (!(
-		horizon ||
-		zenith ||
-		sunAzimuth ||
-		sunAltitude ||
-		sunSize ||
-		fogDensity
-	)) {
-		horizon = {
-			a: 1.0,
-			b: 0.9574,
-			g: 0.9574,
-			r: 0.916,
-		};
-		zenith = {
-			a: 1.0,
-			b: 0.73,
-			g: 0.476,
-			r: 0.28,
-		};
-		sunAltitude = 45;
-		sunAzimuth = 315;
-		sunSize = 1;
-		fogDensity = 0;
-	}
-	return {
-		skyHorizonColor: horizon ?? { r: 0, g: 0, b: 0 },
-		skyZenithColor: zenith ?? { r: 0, g: 0, b: 0 },
-		sunAltitude: sunAltitude ?? 0,
-		sunAzimuth: sunAzimuth ?? 0,
-		sunSize: sunSize ?? 0,
-		fogDensity: fogDensity ?? 0,
 	};
 }

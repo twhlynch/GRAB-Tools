@@ -1,4 +1,3 @@
-import { materials } from '@/common/utils';
 import { asm_to_json } from '@/editor/AssemblyConversion';
 import { create_connection } from '@grab-tools/core/connections';
 import {
@@ -13,6 +12,7 @@ import {
 	LevelNodeGASM,
 	LevelNodeStatic,
 } from '@grab-tools/level-format/proto';
+import { materials } from '@grab-tools/level-loader/utils';
 
 const FRAME_INTERVAL = Math.round(1000 / 24);
 

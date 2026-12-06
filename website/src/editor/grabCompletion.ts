@@ -1,8 +1,9 @@
-import { unmodded_root } from '@/common/root';
-import { append, materials, shapes } from '@/common/utils';
 import { autocompletion, startCompletion } from '@codemirror/autocomplete';
 import { Text } from '@codemirror/state';
 import { EditorView } from '@codemirror/view';
+import { unmodded_root } from '@grab-tools/level-loader/root';
+import { materials, shapes } from '@grab-tools/level-loader/utils';
+import { append } from '@grab-tools/shared/utils';
 import { ReflectionObject, Root, Type } from 'protobufjs';
 
 interface EnumData {

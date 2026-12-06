@@ -1,6 +1,5 @@
 // SFX2GL Tool by TheTrueFax (https://github.com/thetruefax/)
 
-import { append, deepClone, maximum } from '@/common/utils';
 import { levelNodeGroupFrom } from '@grab-tools/core/group';
 import { animation, animationFrame } from '@grab-tools/level-format/helpers';
 import {
@@ -17,6 +16,7 @@ import {
 	TriggerSourceBasicType,
 	TriggerTargetSoundMode,
 } from '@grab-tools/level-format/proto';
+import { append, deepClone, maximum } from '@grab-tools/shared/utils';
 import { ComplexArray } from 'jsfft';
 
 /**

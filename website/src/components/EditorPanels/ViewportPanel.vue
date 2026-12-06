@@ -1,14 +1,5 @@
 <script lang="ts">
 import { ungroupNode } from '@/common/group';
-import { isLevelNodeObject, LevelNodeObject } from '@/common/levelNodes';
-import {
-	append,
-	copy_object_id,
-	deepClone,
-	markRawStrict,
-	object_contains,
-	StrictRaw,
-} from '@/common/utils';
 import AnimationPanel from '@/components/EditorPanels/AnimationPanel.vue';
 import ContextMenu from '@/components/EditorPanels/ContextMenu.vue';
 import GASMPanel from '@/components/EditorPanels/GASMPanel.vue';
@@ -21,7 +12,6 @@ import GizmoControls, {
 	TransformMode,
 	TransformSpace,
 } from '@/editor/GizmoControls';
-import { levelData, LevelLoader } from '@/editor/LevelLoader';
 import { material_menu, shape_menu, type_menu } from '@/editor/menuUtils';
 import { Tool } from '@/editor/Tool';
 import {
@@ -88,6 +78,15 @@ import {
 	LevelNodeStatic,
 	LevelNodeTrigger,
 } from '@grab-tools/level-format/proto';
+import { levelData, LevelLoader } from '@grab-tools/level-loader/LevelLoader';
+import { isLevelNodeObject, LevelNodeObject } from '@grab-tools/level-loader/levelNodes';
+import {
+	copy_object_id,
+	markRawStrict,
+	object_contains,
+	StrictRaw,
+} from '@grab-tools/level-loader/utils';
+import { append, deepClone } from '@grab-tools/shared/utils';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { defineComponent } from 'vue';

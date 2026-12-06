@@ -1,52 +1,18 @@
-import * as SHADERS from '@/assets/shaders/shaders';
 import * as THREE from 'three';
 import { GLTF, GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import * as SHADERS from './assets/shaders/shaders';
 
-import modelConeURL from '@/assets/models/cone.gltf';
-import modelCubeURL from '@/assets/models/cube.gltf';
-import modelCylinderURL from '@/assets/models/cylinder.gltf';
-import modelPrismURL from '@/assets/models/prism.gltf';
-import modelPyramidURL from '@/assets/models/pyramid.gltf';
-import modelPyramid4URL from '@/assets/models/pyramid4.gltf';
-import modelSignURL from '@/assets/models/sign.gltf';
-import modelSphereURL from '@/assets/models/sphere.gltf';
-import modelStartDirectionURL from '@/assets/models/start_direction.glb';
-import modelStartEndURL from '@/assets/models/start_end.gltf';
+import modelConeURL from './assets/models/cone.gltf';
+import modelCubeURL from './assets/models/cube.gltf';
+import modelCylinderURL from './assets/models/cylinder.gltf';
+import modelPrismURL from './assets/models/prism.gltf';
+import modelPyramidURL from './assets/models/pyramid.gltf';
+import modelPyramid4URL from './assets/models/pyramid4.gltf';
+import modelSignURL from './assets/models/sign.gltf';
+import modelSphereURL from './assets/models/sphere.gltf';
+import modelStartDirectionURL from './assets/models/start_direction.glb';
+import modelStartEndURL from './assets/models/start_end.gltf';
 
-import textureBouncingURL from '@/assets/textures/bouncing.png';
-import textureCodeURL from '@/assets/textures/code.png';
-import textureDefaultURL from '@/assets/textures/default.png';
-import textureDefaultColoredURL from '@/assets/textures/default_colored.png';
-import textureGrabbableURL from '@/assets/textures/grabbable.png';
-import textureGrabbableCrumblingURL from '@/assets/textures/grabbable_crumbling.png';
-import textureGrapplableURL from '@/assets/textures/grapplable.png';
-import textureGrapplableLavaURL from '@/assets/textures/grapplable_lava.png';
-import textureIceURL from '@/assets/textures/ice.png';
-import textureLavaURL from '@/assets/textures/lava.png';
-import textureLightURL from '@/assets/textures/light.png';
-import patternBasketWeaveURL from '@/assets/textures/pattern_basket_weave.png';
-import patternBrickURL from '@/assets/textures/pattern_brick.png';
-import patternCamouflageURL from '@/assets/textures/pattern_camouflage.png';
-import patternCheckerboardURL from '@/assets/textures/pattern_checkerboard.png';
-import patternChevronsURL from '@/assets/textures/pattern_chevrons.png';
-import patternDiamondsURL from '@/assets/textures/pattern_diamonds.png';
-import patternGridURL from '@/assets/textures/pattern_grid.png';
-import patternPolkaDotsURL from '@/assets/textures/pattern_polka_dots.png';
-import patternScalesURL from '@/assets/textures/pattern_scales.png';
-import patternSteppingStonesURL from '@/assets/textures/pattern_stepping_stones.png';
-import patternStripesURL from '@/assets/textures/pattern_stripes.png';
-import patternWavesURL from '@/assets/textures/pattern_waves.png';
-import textureSnowURL from '@/assets/textures/snow.png';
-import textureSoundURL from '@/assets/textures/sound.png';
-import textureSublevelTriggerURL from '@/assets/textures/sublevel_trigger.png';
-import textureTriggerURL from '@/assets/textures/trigger.png';
-import textureWoodURL from '@/assets/textures/wood.png';
-import { LevelNodeObject, Root } from '@/common/levelNodes';
-import { load } from '@/common/root';
-import {
-	materials as material_types,
-	shapes as shape_types,
-} from '@/common/utils';
 import {
 	isLevelNode,
 	LevelNodeKey,
@@ -79,8 +45,39 @@ import {
 	defaultAmbience,
 	sunDirectionThree,
 } from './AmbienceLoader';
+import textureBouncingURL from './assets/textures/bouncing.png';
+import textureCodeURL from './assets/textures/code.png';
+import textureDefaultURL from './assets/textures/default.png';
+import textureDefaultColoredURL from './assets/textures/default_colored.png';
+import textureGrabbableURL from './assets/textures/grabbable.png';
+import textureGrabbableCrumblingURL from './assets/textures/grabbable_crumbling.png';
+import textureGrapplableURL from './assets/textures/grapplable.png';
+import textureGrapplableLavaURL from './assets/textures/grapplable_lava.png';
+import textureIceURL from './assets/textures/ice.png';
+import textureLavaURL from './assets/textures/lava.png';
+import textureLightURL from './assets/textures/light.png';
+import patternBasketWeaveURL from './assets/textures/pattern_basket_weave.png';
+import patternBrickURL from './assets/textures/pattern_brick.png';
+import patternCamouflageURL from './assets/textures/pattern_camouflage.png';
+import patternCheckerboardURL from './assets/textures/pattern_checkerboard.png';
+import patternChevronsURL from './assets/textures/pattern_chevrons.png';
+import patternDiamondsURL from './assets/textures/pattern_diamonds.png';
+import patternGridURL from './assets/textures/pattern_grid.png';
+import patternPolkaDotsURL from './assets/textures/pattern_polka_dots.png';
+import patternScalesURL from './assets/textures/pattern_scales.png';
+import patternSteppingStonesURL from './assets/textures/pattern_stepping_stones.png';
+import patternStripesURL from './assets/textures/pattern_stripes.png';
+import patternWavesURL from './assets/textures/pattern_waves.png';
+import textureSnowURL from './assets/textures/snow.png';
+import textureSoundURL from './assets/textures/sound.png';
+import textureSublevelTriggerURL from './assets/textures/sublevel_trigger.png';
+import textureTriggerURL from './assets/textures/trigger.png';
+import textureWoodURL from './assets/textures/wood.png';
+import { LevelNodeObject, Root } from './levelNodes';
 import { Lights } from './Lights';
+import { load } from './root';
 import { TextLoader } from './TextLoader';
+import { materials as material_types, shapes as shape_types } from './utils';
 
 let textureLoader: THREE.TextureLoader;
 let gltfLoader: GLTFLoader;

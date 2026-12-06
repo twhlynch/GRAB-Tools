@@ -68,7 +68,31 @@ importers:
 
   packages/level-format: {}
 
+  packages/level-loader:
+    dependencies:
+      '@grab-tools/level-format':
+        specifier: workspace:*
+        version: link:../level-format
+      '@grab-tools/shared':
+        specifier: workspace:*
+        version: link:../shared
+      protobufjs:
+        specifier: ^8.6.4
+        version: 8.8.1
+      three:
+        specifier: ^0.159.0
+        version: 0.159.0
+      vue:
+        specifier: ^3.5.38
+        version: 3.5.44(typescript@6.0.3)
+    devDependencies:
+      '@types/three':
+        specifier: ^0.159.0
+        version: 0.159.0
+
   packages/network: {}
+
+  packages/shared: {}
 
   website:
     dependencies:
@@ -105,9 +129,15 @@ importers:
       '@grab-tools/level-format':
         specifier: workspace:*
         version: link:../packages/level-format
+      '@grab-tools/level-loader':
+        specifier: workspace:*
+        version: link:../packages/level-loader
       '@grab-tools/network':
         specifier: workspace:*
         version: link:../packages/network
+      '@grab-tools/shared':
+        specifier: workspace:*
+        version: link:../packages/shared
       '@lezer/highlight':
         specifier: ^1.2.5
         version: 1.2.5

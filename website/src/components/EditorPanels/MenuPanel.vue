@@ -8,17 +8,6 @@ import {
 	downloadLevel,
 	encodeLevel,
 } from '@/common/levels';
-import {
-	append,
-	deepClone,
-	json_parse,
-	materials,
-	random_ambience,
-	random_material,
-	random_shape,
-	shapes,
-	traverse_node,
-} from '@/common/utils';
 import { FreeControls } from '@/editor/FreeControls';
 import { material_menu, shape_menu, type_menu } from '@/editor/menuUtils';
 import EditorPage from '@/pages/EditorPage.vue';
@@ -65,6 +54,16 @@ import {
 	LevelNodeMaterial,
 	LevelNodeShape,
 } from '@grab-tools/level-format/proto';
+import {
+	json_parse,
+	materials,
+	random_ambience,
+	random_material,
+	random_shape,
+	shapes,
+	traverse_node,
+} from '@grab-tools/level-loader/utils';
+import { append, deepClone } from '@grab-tools/shared/utils';
 import { mapActions, mapState } from 'pinia';
 import * as THREE from 'three';
 import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';

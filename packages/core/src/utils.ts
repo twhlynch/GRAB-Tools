@@ -1,15 +1,16 @@
-import { unmodded_root } from '@/common/root';
 import {
+	Color,
 	Level,
 	LevelNode,
 	LevelNodeMaterial,
 	LevelNodeShape,
 	Vector,
 } from '@grab-tools/level-format/proto';
+import { append } from '@grab-tools/shared/utils';
 import { Object3D, Vector3 } from 'three';
 import { markRaw, type Raw } from 'vue';
 import { LevelNodeObject } from './levelNodes';
-import { ambienceSettings } from './levels';
+import { unmodded_root } from './root';
 
 export function isObject3D(object: unknown): object is Object3D {
 	return object instanceof Object3D;
@@ -21,10 +22,6 @@ export function materials() {
 
 export function shapes() {
 	return unmodded_root().COD.Level.LevelNodeShape;
-}
-
-export function deepClone<T>(node: T): T {
-	return JSON.parse(JSON.stringify(node)) as T;
 }
 
 export function traverse_node(node: LevelNode, func: (n: LevelNode) => void) {
@@ -47,32 +44,6 @@ export function random_shape(): LevelNodeShape {
 	const length =
 		Object.entries(shapes()).length - shapes().__END_OF_SPECIAL_PARTS__ - 1;
 	return 1000 + Math.floor(Math.random() * length);
-}
-
-export function append<T>(target: T[], items: T[] | undefined) {
-	for (const item of items ?? []) {
-		target.push(item);
-	}
-}
-
-export function maximum(values: number[], init = -Infinity) {
-	let max = init;
-
-	for (const value of values) {
-		max = Math.max(max, value);
-	}
-
-	return max;
-}
-
-export function minimum(values: number[], init = Infinity) {
-	let min = init;
-
-	for (const value of values) {
-		min = Math.min(min, value);
-	}
-
-	return min;
 }
 
 export function add_nodes(level: Level, nodes: LevelNode[] | undefined) {
@@ -150,4 +121,47 @@ export type StrictRaw<T extends object> = Raw<T> & {
 
 export function markRawStrict<T extends object>(value: T): StrictRaw<T> {
 	return markRaw(value) as StrictRaw<T>;
+}
+
+export function ambienceSettings(
+	horizon?: Color,
+	zenith?: Color,
+	sunAltitude?: number,
+	sunAzimuth?: number,
+	sunSize?: number,
+	fogDensity?: number,
+) {
+	if (!(
+		horizon ||
+		zenith ||
+		sunAzimuth ||
+		sunAltitude ||
+		sunSize ||
+		fogDensity
+	)) {
+		horizon = {
+			a: 1.0,
+			b: 0.9574,
+			g: 0.9574,
+			r: 0.916,
+		};
+		zenith = {
+			a: 1.0,
+			b: 0.73,
+			g: 0.476,
+			r: 0.28,
+		};
+		sunAltitude = 45;
+		sunAzimuth = 315;
+		sunSize = 1;
+		fogDensity = 0;
+	}
+	return {
+		skyHorizonColor: horizon ?? { r: 0, g: 0, b: 0 },
+		skyZenithColor: zenith ?? { r: 0, g: 0, b: 0 },
+		sunAltitude: sunAltitude ?? 0,
+		sunAzimuth: sunAzimuth ?? 0,
+		sunSize: sunSize ?? 0,
+		fogDensity: fogDensity ?? 0,
+	};
 }

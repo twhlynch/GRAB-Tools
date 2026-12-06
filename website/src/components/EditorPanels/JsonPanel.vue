@@ -1,5 +1,4 @@
 <script lang="ts">
-import { markRawStrict, StrictRaw } from '@/common/utils';
 import build_editor from '@/editor/EditorSetup';
 import { grabCompletion } from '@/editor/grabCompletion';
 import { redo, undo } from '@codemirror/commands';
@@ -8,6 +7,7 @@ import { foldGutter } from '@codemirror/language';
 import { highlightSelectionMatches, searchKeymap } from '@codemirror/search';
 import { EditorSelection } from '@codemirror/state';
 import { LevelNode } from '@grab-tools/level-format/proto';
+import { markRawStrict, StrictRaw } from '@grab-tools/level-loader/utils';
 import { EditorView } from 'codemirror';
 import { defineComponent } from 'vue';
 

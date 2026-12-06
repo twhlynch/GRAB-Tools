@@ -1,10 +1,10 @@
 <script lang="ts">
-import { LevelNodeObject } from '@/common/levelNodes';
-import { materials, shapes } from '@/common/utils';
-import { LevelData } from '@/editor/LevelLoader';
 import StatsIcon from '@/icons/StatsIcon.vue';
 import { LevelNodeKey } from '@grab-tools/level-format/nodes';
 import { LevelNodeMaterial, LevelNodeShape } from '@grab-tools/level-format/proto';
+import { LevelData } from '@grab-tools/level-loader/LevelLoader';
+import { LevelNodeObject } from '@grab-tools/level-loader/levelNodes';
+import { materials, shapes } from '@grab-tools/level-loader/utils';
 import { defineComponent } from 'vue';
 
 type LevelNodeSuffix = LevelNodeKey extends `levelNode${infer S}` ? S : never;

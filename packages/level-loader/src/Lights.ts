@@ -1,4 +1,3 @@
-import { LevelNodeObject } from '@/common/levelNodes';
 import {
 	LevelNodeLight,
 	LevelNodeLightType,
@@ -11,6 +10,7 @@ import {
 	RGBAFormat,
 	Vector3,
 } from 'three';
+import { LevelNodeObject } from './levelNodes';
 
 export interface LightData {
 	object: LevelNodeObject<LevelNodeLight>;

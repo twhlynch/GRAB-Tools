@@ -1,7 +1,7 @@
-import { append } from '@/common/utils';
 import { levelNodeGroupFrom } from '@grab-tools/core/group';
 import { levelNodeData, LevelNodeWith } from '@grab-tools/level-format/nodes';
 import { LevelNode, LevelNodeGroup } from '@grab-tools/level-format/proto';
+import { append } from '@grab-tools/shared/utils';
 
 function traverseNode(
 	node: LevelNode,

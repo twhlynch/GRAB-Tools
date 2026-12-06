@@ -1,5 +1,4 @@
 <script lang="ts">
-import { markRawStrict } from '@/common/utils';
 import LeaderboardCard from '@/components/LeaderboardCard.vue';
 import ProgressBar from '@/components/ProgressBar.vue';
 import StatsLoader from '@/editor/StatsLoader';
@@ -33,6 +32,7 @@ import UserIcon from '@/icons/UserIcon.vue';
 import WarningIcon from '@/icons/WarningIcon.vue';
 import WrenchIcon from '@/icons/WrenchIcon.vue';
 import { useUserStore } from '@/stores/user';
+import { markRawStrict } from '@grab-tools/level-loader/utils';
 import { CustomLevelDetails } from '@grab-tools/network/types';
 import { mapState } from 'pinia';
 import { Component, defineComponent } from 'vue';

@@ -1,4 +1,3 @@
-import { append } from '@/common/utils';
 import {
 	LevelNodeWith,
 	levelNodeWithStatic,
@@ -9,6 +8,7 @@ import {
 	LevelNodeShape,
 	LevelNodeStatic,
 } from '@grab-tools/level-format/proto';
+import { append } from '@grab-tools/shared/utils';
 import * as THREE from 'three';
 
 async function svg(file: File, complexity: number) {

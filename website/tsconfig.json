@@ -4,8 +4,10 @@
 		"paths": {
 			"@/*": ["./src/*"],
 			"@grab-tools/core/*": ["../packages/core/src/*"],
+			"@grab-tools/level-format/*": ["../packages/level-format/src/*"],
+			"@grab-tools/level-loader/*": ["../packages/level-loader/src/*"],
 			"@grab-tools/network/*": ["../packages/network/src/*"],
-			"@grab-tools/level-format/*": ["../packages/level-format/src/*"]
+			"@grab-tools/shared/*": ["../packages/shared/src/*"]
 		},
 		"lib": ["ES2023", "DOM", "DOM.Iterable"]
 	},

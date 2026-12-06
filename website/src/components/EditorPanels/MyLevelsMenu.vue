@@ -5,8 +5,8 @@ import RefreshedIcon from '@/icons/RefreshedIcon.vue';
 import { user_levels_request } from '@/requests/UserLevelsRequest';
 import { useUserStore } from '@/stores/user';
 import downloads from '@/tools/downloads';
-import { LevelDetails } from '@grab-tools/network/types';
 import { Level } from '@grab-tools/level-format/proto';
+import { LevelDetails } from '@grab-tools/network/types';
 import { mapState } from 'pinia';
 import { defineComponent } from 'vue';
 

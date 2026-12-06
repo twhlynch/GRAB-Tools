@@ -1,8 +1,8 @@
 <script lang="ts">
-import { maximum } from '@/common/utils';
-import { LevelData } from '@/editor/LevelLoader';
 import PauseIcon from '@/icons/PauseIcon.vue';
 import PlayIcon from '@/icons/PlayIcon.vue';
+import { LevelData } from '@grab-tools/level-loader/LevelLoader';
+import { maximum } from '@grab-tools/shared/utils';
 import { defineComponent } from 'vue';
 import ViewportPanel from './ViewportPanel.vue';
 

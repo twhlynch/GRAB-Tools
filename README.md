@@ -107,7 +107,9 @@ Development helper scripts in `scripts/`:
 │  │  ├─ src/                  # TS source
 │  │  ├─ package.json          # package config and dependencies
 │  │  └─ tsconfig.json         # typescript config
+│  ├─ level-loader/            # 3d level loader, renderer helpers & assets
 │  ├─ network/                 # networking related types
+│  ├─ shared/                  # generic ts helper functions
 │  └─ core/                    # custom level/GASM helper code
 ├─ website/                    # website package
 │  ├─ public/                  # public website assets

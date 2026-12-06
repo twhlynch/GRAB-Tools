@@ -1,6 +1,6 @@
-import definition from '@/assets/proto/proto.proto?raw';
-import { Root } from '@/common/levelNodes';
 import protobuf from 'protobufjs';
+import definition from './assets/proto.proto?raw';
+import { Root } from './levelNodes';
 
 let protobuf_definition: string = definition;
 const vanilla_root: Root = protobuf.parse(protobuf_definition).root as Root;

@@ -1,7 +1,7 @@
-import { unmodded_definition } from '@/common/root';
-import { json_parse } from '@/common/utils';
 import { FORMAT_VERSION } from '@/config';
 import { Level } from '@grab-tools/level-format/proto';
+import { unmodded_definition } from '@grab-tools/level-loader/root';
+import { json_parse } from '@grab-tools/level-loader/utils';
 
 /// 'level' -> update the level
 /// 'info'  -> return type info

@@ -11,8 +11,8 @@ import {
 	LevelNodeLobbyTerminal,
 	LevelNodeStart,
 } from '@grab-tools/level-format/proto';
+import { append } from '@grab-tools/shared/utils';
 import { Quaternion, Vector3 } from 'three';
-import { append } from './utils';
 
 export function ungroupNode(group: LevelNodeWith<LevelNodeGroup>): LevelNode[] {
 	const group_position = new Vector3(

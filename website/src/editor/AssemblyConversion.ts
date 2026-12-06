@@ -1,5 +1,3 @@
-import { load } from '@/common/root';
-import { append } from '@/common/utils';
 import { SPECIAL_REGISTERS } from '@grab-tools/core/registers';
 import { LevelNodeWith } from '@grab-tools/level-format/nodes';
 import {
@@ -10,6 +8,8 @@ import {
 	OperandData,
 	ProgramData,
 } from '@grab-tools/level-format/proto';
+import { load } from '@grab-tools/level-loader/root';
+import { append } from '@grab-tools/shared/utils';
 
 const instruction_map = load().COD.Level.InstructionData.Type;
 const operand_map = load().COD.Level.OperandData.Type;

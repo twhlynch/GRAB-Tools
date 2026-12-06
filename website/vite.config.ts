@@ -36,6 +36,12 @@ export default defineConfig(({ command }) => {
 				'@grab-tools/level-format': fileURLToPath(
 					new URL('../packages/level-format/src/', import.meta.url),
 				),
+				'@grab-tools/level-loader': fileURLToPath(
+					new URL('../packages/level-loader/src/', import.meta.url),
+				),
+				'@grab-tools/shared': fileURLToPath(
+					new URL('../packages/shared/src/', import.meta.url),
+				),
 			},
 		},
 		assetsInclude: ['**/*.gltf', '**/*.glb'],

@@ -4,8 +4,10 @@
 packages=(
 	website
 	packages/level-format
+	packages/level-loader
 	packages/network
 	packages/core
+	packages/shared
 )
 
 # get old version from package.json

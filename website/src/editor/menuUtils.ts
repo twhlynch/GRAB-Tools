@@ -1,4 +1,3 @@
-import { format_type, materials, shapes } from '@/common/utils';
 import { Menu } from '@/components/EditorPanels/menu';
 import {
 	LevelNodeKey,
@@ -8,6 +7,7 @@ import {
 	LevelNodeMaterial,
 	LevelNodeShape,
 } from '@grab-tools/level-format/proto';
+import { format_type, materials, shapes } from '@grab-tools/level-loader/utils';
 
 export function shape_menu(func: (shape: LevelNodeShape) => void): Menu {
 	return {

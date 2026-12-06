@@ -1,7 +1,5 @@
 <script lang="ts">
 import { createLevel, decodeLevel } from '@/common/levels';
-import { get_protobuf, set_protobuf } from '@/common/root';
-import { add_nodes, deepClone, json_parse, markRawStrict, StrictRaw } from '@/common/utils';
 import { Input, InputResults, PopupOptions } from '@/components/EditorPanels/inputs';
 import JsonPanel from '@/components/EditorPanels/JsonPanel.vue';
 import MenuPanel from '@/components/EditorPanels/MenuPanel.vue';
@@ -20,6 +18,9 @@ import { useUserStore } from '@/stores/user';
 import { compile } from '@/tools/compiler';
 import downloads from '@/tools/downloads';
 import { Level } from '@grab-tools/level-format/proto';
+import { get_protobuf, set_protobuf } from '@grab-tools/level-loader/root';
+import { add_nodes, json_parse, markRawStrict, StrictRaw } from '@grab-tools/level-loader/utils';
+import { deepClone } from '@grab-tools/shared/utils';
 import { mapState } from 'pinia';
 import { defineComponent } from 'vue';
 
