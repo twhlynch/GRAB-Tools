@@ -55,7 +55,9 @@ import {
 	Level,
 	LevelNode,
 	LevelNodeMaterial,
+	LevelNodePattern,
 	LevelNodeShape,
+	LevelNodeStatic,
 } from '@grab-tools/level-format/proto';
 import { append, deepClone, json_parse } from '@grab-tools/shared/utils';
 import { mapActions, mapState } from 'pinia';
@@ -412,51 +414,133 @@ export default defineComponent({
 			});
 		},
 		open_cheat_sheet() {
-			this.modifier((_) => {
-				const modded_shapes = [
-					null,
-					...Object.values(shapes(unmodded_root())),
-					shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 1,
-					shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 2,
-					shapes(unmodded_root()).__END_OF_SPECIAL_PARTS__ + 3,
-				];
-				const modded_materials = [
-					null,
-					...Object.values(materials(unmodded_root())),
-					...Array.from(
-						{
-							length: Object.values(materials(unmodded_root())).length * 2 - 1 - 1,
-						},
-						(__, i) => i - Object.values(materials(unmodded_root())).length + 1 + 1,
-					),
-				];
+			type VariationMode = 'off' | 'on' | 'matrix';
+			const mode_options = ['off', 'on', 'matrix'] as const;
 
-				const nodes = [];
+			const variations: {
+				label: string;
+				overrides: Partial<LevelNodeStatic>;
+			}[] = [
+				{
+					label: 'Neon',
+					overrides: {
+						isNeon: true,
+					},
+				},
+				{
+					label: 'Transparent',
+					overrides: {
+						isTransparent: true,
+					},
+				},
+				{
+					label: 'Interactions',
+					overrides: {
+						isGrabbable: true,
+						isGrapplable: true,
+					},
+				},
+				{
+					label: 'Gradient',
+					overrides: {
+						isGradient: true,
+					},
+				},
+				{
+					label: 'Additive',
+					overrides: { isAdditive: true },
+				},
+				{
+					label: 'Pattern',
+					overrides: {
+						pattern: LevelNodePattern.PATTERN_STRIPES,
+					},
+				},
+			];
 
-				for (const [i, shape] of modded_shapes.entries()) {
-					for (const [j, material] of modded_materials.entries()) {
-						nodes.push(
-							levelNodeWithStatic({
-								shape: shape as LevelNodeShape,
-								material: material as LevelNodeMaterial,
-								position: { x: Number(i), z: Number(j) },
-								color1: { r: 1, g: 1, b: 1 },
+			this.popup(
+				variations.map((variation) => ({
+					type: 'radio' as const,
+					text: variation.label,
+					options: mode_options,
+					default: 'on' as const,
+				})),
+				(...selected: string[]) => {
+					const modes = selected as VariationMode[];
+					const root = unmodded_root();
+					const modded_shapes = [
+						null,
+						...Object.values(shapes(root)),
+						shapes(root).__END_OF_SPECIAL_PARTS__ + 1,
+						shapes(root).__END_OF_SPECIAL_PARTS__ + 2,
+						shapes(root).__END_OF_SPECIAL_PARTS__ + 3,
+					];
+					const modded_materials = [
+						null,
+						...Object.values(materials(root)),
+						...Array.from(
+							{
+								length: Object.values(materials(root)).length * 2 - 1 - 1,
+							},
+							(__, i) => i - Object.values(materials(root)).length + 1 + 1,
+						),
+					];
+
+					const matrix = variations.map((_, i) => i).filter((i) => modes[i] === 'matrix');
+					const blocks = 2 ** matrix.length;
+
+					this.modifier((_) => {
+						const gap = 4;
+						const nodes: LevelNode[] = [];
+
+						for (let block = 0; block < blocks; block++) {
+							const z_offset = block * (modded_materials.length + gap);
+
+							const overrides: Partial<LevelNodeStatic> = {
+								color1: { r: 0, g: 0, b: 0 },
 								color2: { r: 1, g: 1, b: 1 },
-								isNeon: true,
-								isTransparent: true,
-							}),
-						);
-					}
-				}
-				const level = new_level(
-					nodes,
-					'The Cheat Sheet',
-					`All possible types for v${this.$config.FORMAT_VERSION} All objects are neon and transparent`,
-					'.index',
-				);
+							};
+							for (const [i, variation] of variations.entries()) {
+								const axis = matrix.indexOf(i);
+								if (
+									modes[i] === 'on' ||
+									(axis !== -1 && ((block >> axis) & 1) === 1)
+								) {
+									Object.assign(overrides, variation.overrides);
+								}
+							}
 
-				return level;
-			});
+							for (const [i, shape] of modded_shapes.entries()) {
+								for (const [j, material] of modded_materials.entries()) {
+									nodes.push(
+										levelNodeWithStatic({
+											shape: shape as LevelNodeShape,
+											material: material as LevelNodeMaterial,
+											position: { x: i, z: z_offset + j },
+											...overrides,
+										}),
+									);
+								}
+							}
+						}
+
+						const summary = `Matrix: ${variations
+							.filter((_v, i) => modes[i] === 'matrix')
+							.map((v) => v.label)
+							.join(', ')}. On: ${variations
+							.filter((_v, i) => modes[i] === 'on')
+							.map((v) => v.label)
+							.join(', ')}.`;
+
+						return new_level(
+							nodes,
+							'The Cheat Sheet',
+							`All type combinations for v${this.$config.FORMAT_VERSION}. ${summary}`,
+							'.index',
+						);
+					});
+				},
+			);
 		},
 		save_gltf() {
 			this.viewport((scope) => {
