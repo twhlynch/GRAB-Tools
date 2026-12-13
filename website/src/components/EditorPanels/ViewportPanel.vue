@@ -45,6 +45,7 @@ import { play_sound } from '@/tools/sfxr';
 import { create_connection, PropertyType } from '@grab-tools/core/connections';
 import { levelNodeGroupFrom, ungroupNode } from '@grab-tools/core/group';
 import { isLevelNodeObject, LevelNodeObject } from '@grab-tools/core/levelNodes';
+import { traverse_node } from '@grab-tools/core/utils';
 import { animation } from '@grab-tools/level-format/helpers';
 import {
 	isLevelNodeCrumbling,
@@ -869,6 +870,14 @@ export default defineComponent({
 
 				let targets: LevelNode[] = selected.length ? selected : [...node_list];
 				let list = [...node_list];
+
+				for (const node of targets) {
+					traverse_node(node, (child) => {
+						if (isLevelNodeStatic(child)) {
+							child.levelNodeStatic.isPassable = true;
+						}
+					});
+				}
 
 				const group = (overrides?: Partial<LevelNodeGroup>) => {
 					const group_node = levelNodeGroupFrom({
