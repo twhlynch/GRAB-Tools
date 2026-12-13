@@ -27,10 +27,23 @@ export type OptionInput<Options extends readonly string[] = readonly string[]> =
 	BaseInput & {
 		type: 'option';
 		options: Options;
+		default?: Options[number];
+	};
+
+export type RadioInput<Options extends readonly string[] = readonly string[]> =
+	BaseInput & {
+		type: 'radio';
+		options: Options;
+		default?: Options[number];
 	};
 
 export type SpecificInput =
-	OptionInput | TextareaInput | RangeInput | CheckboxInput | FileInput;
+	| OptionInput
+	| RadioInput
+	| TextareaInput
+	| RangeInput
+	| CheckboxInput
+	| FileInput;
 export type UnspecifiedInput = BaseInput & {
 	type: Exclude<string, Pick<SpecificInput, 'type'>>;
 	text?: string;
@@ -46,7 +59,10 @@ export type InputResult<I> = I extends { type: 'file' }
 		? boolean
 		: I extends { type: 'range' }
 			? number
-			: I extends { type: 'option'; options: readonly (infer O)[] }
+			: I extends {
+						type: 'option' | 'radio';
+						options: readonly (infer O)[];
+				  }
 				? O
 				: string;
 

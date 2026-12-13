@@ -8,6 +8,8 @@ import type {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	OptionInput,
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	RadioInput,
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	RangeInput,
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	UnspecifiedInput,
@@ -65,6 +67,12 @@ export default defineComponent({
 				if (input.type === 'checkbox') {
 					return (this.$refs[`input-${index}`] as HTMLInputElement[])[0]!.checked;
 				}
+				if (input.type === 'radio') {
+					const refs = this.$refs[`input-${index}`] as
+						HTMLInputElement[] | HTMLInputElement;
+					const radios = Array.isArray(refs) ? refs : [refs];
+					return radios.find((radio) => radio.checked)!.value;
+				}
 				return (this.$refs[`input-${index}`] as HTMLInputElement[])[0]!.value;
 			});
 			this.visible = false;
@@ -100,11 +108,34 @@ export default defineComponent({
 					v-for="(option, j) in (input as OptionInput).options"
 					:key="j"
 					:value="option"
-					:selected="j === 0"
+					:selected="
+						(input as OptionInput).default !== undefined
+							? option === (input as OptionInput).default
+							: j === 0
+					"
 				>
 					{{ option }}
 				</option>
 			</select>
+			<div v-else-if="input.type === 'radio'" class="radio-row">
+				<span class="radio-name">{{ input.text }}</span>
+				<div class="radio-options">
+					<label v-for="(option, j) in (input as RadioInput).options" :key="j">
+						{{ option }}
+						<input
+							:ref="`input-${i}`"
+							type="radio"
+							:name="`input-${i}`"
+							:value="option"
+							:checked="
+								(input as RadioInput).default !== undefined
+									? option === (input as RadioInput).default
+									: j === 0
+							"
+						/>
+					</label>
+				</div>
+			</div>
 			<textarea
 				v-else-if="input.type === 'textarea'"
 				:ref="`input-${i}`"
@@ -161,7 +192,7 @@ section {
 	padding: 1rem 0.8rem;
 	border-radius: 1.5rem;
 }
-input:not([type='checkbox']),
+input:not([type='checkbox']):not([type='radio']),
 textarea,
 select,
 label:has(input[type='checkbox']),
@@ -175,12 +206,59 @@ button {
 	line-height: 2rem;
 }
 
+label:not(:has(input)) {
+	font-size: var(--font-size-alt);
+	opacity: 0.8;
+}
+
 label:has(input[type='checkbox']) {
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
 	font-size: var(--font-size-alt);
 	user-select: none;
+}
+
+.radio-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.radio-name {
+	font-size: var(--font-size-alt);
+	opacity: 0.8;
+	user-select: none;
+}
+
+.radio-options {
+	display: flex;
+	gap: 0.35rem;
+}
+
+.radio-row label {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	height: 2rem;
+	padding-inline: 0.7rem;
+	background-color: var(--border-color);
+	border-radius: 1rem;
+	color: white;
+	font-size: var(--font-size-alt);
+	user-select: none;
+	cursor: pointer;
+}
+
+.radio-row input[type='radio'] {
+	width: auto;
+	height: auto;
+	padding: 0;
+	background: none;
+	border-radius: 50%;
+	accent-color: var(--blue);
+	cursor: pointer;
 }
 
 button {
