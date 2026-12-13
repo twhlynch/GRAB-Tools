@@ -855,6 +855,39 @@ export default defineComponent({
 				}),
 			]);
 		},
+		squish() {
+			this.modify_selection((node_list) => {
+				if (!node_list.length) return [];
+
+				const selection = this.gizmo.selection.map((object) => object.userData.node);
+				const selected = selection.filter((node) => node_list.includes(node));
+
+				if (selected.length !== selection.length) {
+					window.toast('Selected nodes are outside the current group', 'warning');
+					return [...node_list];
+				}
+
+				let targets: LevelNode[] = selected.length ? selected : [...node_list];
+				let list = [...node_list];
+
+				const group = (overrides?: Partial<LevelNodeGroup>) => {
+					const group_node = levelNodeGroupFrom({
+						childNodes: [...targets],
+						...overrides,
+					});
+
+					list = list.filter((node) => !targets.includes(node));
+					list.push(group_node);
+					targets = [group_node];
+				};
+
+				group();
+				group({ scale: { x: 0.01, y: 1, z: 1 } });
+				group();
+
+				return list;
+			});
+		},
 		ungroup_selection() {
 			if (this.gizmo.selection.length !== 1) return;
 			const object = this.gizmo.selection[0]!;

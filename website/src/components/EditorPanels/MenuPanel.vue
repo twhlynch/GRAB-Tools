@@ -160,6 +160,7 @@ export default defineComponent({
 						'Lock All': { func: this.lock_all },
 						Pixelate: { func: this.pixelate_effect },
 						'Ungroup All': { func: this.ungroup_all },
+						Squish: { func: this.squish },
 					},
 					Randomize: {
 						Materials: { func: this.randomize_materials },
@@ -1174,6 +1175,11 @@ export default defineComponent({
 				const node = levelNodeGroupFrom({ childNodes: [...nodes] });
 				nodes.length = 0;
 				nodes.push(node);
+			});
+		},
+		squish() {
+			this.viewport((scope) => {
+				scope.squish();
 			});
 		},
 		ungroup_all() {
